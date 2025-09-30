@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏭 Hệ Thống Quản Lý Kho Thông Minh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            text-align: right;
+            color: #6c757d;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(248,249,250,0.8);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #007bff, #0056b3); }
+        .btn-success { background: linear-gradient(135deg, #28a745, #1e7e34); }
+        .btn-danger { background: linear-gradient(135deg, #dc3545, #c82333); }
+        .btn-warning { background: linear-gradient(135deg, #ffc107, #e0a800); }
+        .btn-info { background: linear-gradient(135deg, #17a2b8, #138496); }
+        .btn-secondary { background: linear-gradient(135deg, #6c757d, #5a6268); }
+
+        /* Warehouse Grid */
+        .warehouse-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .warehouse-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .warehouse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .grid-cell {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cell-empty { background: linear-gradient(135deg, #e9ecef, #f8f9fa); color: #6c757d; }
+        .cell-low { background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724; }
+        .cell-medium { background: linear-gradient(135deg, #fff3cd, #ffeeba); color: #856404; }
+        .cell-high { background: linear-gradient(135deg, #f8d7da, #f5c6cb); color: #721c24; }
+        .cell-full { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
+        .cell-maintenance { background: linear-gradient(135deg, #6c757d, #5a6268); color: white; }
+
+        .grid-cell:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            border-left: 4px solid #007bff;
+            animation: toastSlideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes toastSlideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-success { border-left-color: #28a745; }
+        .toast-error { border-left-color: #dc3545; }
+        .toast-warning { border-left-color: #ffc107; }
+        .toast-info { border-left-color: #17a2b8; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 15px; text-align: center; }
+            .dashboard { grid-template-columns: 1fr; }
+            .action-bar { flex-direction: column; }
+            .btn { justify-content: center; }
+            .warehouse-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+            .modal-content { width: 95%; margin: 10% auto; }
+        }
+
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Progress Bars */
+        .progress {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        .progress-success { background: linear-gradient(90deg, #28a745, #20c997); }
+        .progress-warning { background: linear-gradient(90deg, #ffc107, #fd7e14); }
+        .progress-danger { background: linear-gradient(90deg, #dc3545, #e74c3c); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-warehouse"></i> Quản Lý Kho Thông Minh</h1>
+                <div style="font-size: 14px; color: #6c757d; margin-top: 5px;">
+                    Hệ thống quản lý kho tự động - Thời gian thực
+                </div>
+            </div>
+            <div class="user-info">
+                <div style="font-weight: 600;">👤 Admin System</div>
+                <div style="font-size: 12px;">📅 <span id="currentDateTime"></span></div>
+            </div>
+        </div>
+
+        <!-- Dashboard Overview -->
+        <div class="dashboard">
+            <!-- Tổng quan kho -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Tổng Quan Kho</div>
+                        <div style="font-size: 12px; color: #6c757d;">3 kho chính</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalPositions">420</div>
+                        <div class="stat-label">Tổng vị trí</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="occupiedPositions">318</div>
+                        <div class="stat-label">Đã sử dụng</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="utilizationRate">76%</div>
+                        <div class="stat-label">Tỷ lệ sử dụng</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="maintenanceCount">8</div>
+                        <div class="stat-label">Bảo trì</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hoạt động hôm nay -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #007bff, #0056b3);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Hoạt Động Hôm Nay</div>
+                        <div style="font-size: 12px; color: #6c757d;">Cập nhật realtime</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayImports">24</div>
+                        <div class="stat-label">Nhập hàng</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayExports">18</div>
+                        <div class="stat-label">Xuất hàng</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayValue">2.8M</div>
+                        <div class="stat-label">Giá trị (VND)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayTonnage">156</div>
+                        <div class="stat-label">Tấn hàng</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhân sự -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #6f42c1, #5a32a3);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Nhân Sự</div>
+                        <div style="font-size: 12px; color: #6c757d;">Đang làm việc</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalStaff">45</div>
+                        <div class="stat-label">Tổng nhân viên</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="presentStaff">38</div>
+                        <div class="stat-label">Có mặt</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="onLeave">4</div>
+                        <div class="stat-label">Nghỉ phép</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="overtimeStaff">12</div>
+                        <div class="stat-label">Tăng ca</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thiết bị -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #fd7e14, #e55d00);">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div>
+                        <div class="card-title">Thiết Bị</div>
+                        <div style="font-size: 12px; color: #6c757d;">Xe nâng & máy móc</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalVehicles">16</div>
+                        <div class="stat-label">Tổng xe</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeVehicles">12</div>
+                        <div class="stat-label">Đang hoạt động</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="maintenanceVehicles">2</div>
+                        <div class="stat-label">Bảo trì</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="fuelEfficiency">92%</div>
+                        <div class="stat-label">Hiệu suất</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn-success" onclick="openImportModal()">
+                <i class="fas fa-plus"></i> Nhập Hàng
+            </button>
+            <button class="btn btn-danger" onclick="openExportModal()">
+                <i class="fas fa-minus"></i> Xuất Hàng
+            </button>
+            <button class="btn btn-info" onclick="openInventoryModal()">
+                <i class="fas fa-clipboard-list"></i> Kiểm Kê
+            </button>
+            <button class="btn btn-warning" onclick="openMaintenanceModal()">
+                <i class="fas fa-wrench"></i> Bảo Trì
+            </button>
+            <button class="btn btn-primary" onclick="openReportsModal()">
+                <i class="fas fa-chart-bar"></i> Báo Cáo
+            </button>
+            <button class="btn btn-secondary" onclick="openStaffModal()">
+                <i class="fas fa-user-tie"></i> Nhân Viên
+            </button>
+        </div>
+
+        <!-- Warehouse Grid Section -->
+        <div class="warehouse-section">
+            <div class="warehouse-tabs">
+                <button class="tab-btn active" onclick="switchWarehouse('A')">
+                    🏭 Kho A - Nguyên Liệu (140 vị trí)
+                </button>
+                <button class="tab-btn" onclick="switchWarehouse('B')">
+                    🏭 Kho B - Thành Phẩm (140 vị trí)
+                </button>
+                <button class="tab-btn" onclick="switchWarehouse('C')">
+                    🏭 Kho C - Phụ Liệu (140 vị trí)
+                </button>
+            </div>
+
+            <div class="warehouse-info" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h3 id="warehouseTitle">Kho A - Nguyên Liệu Phân Bón</h3>
+                    <div style="font-size: 14px; color: #6c757d;" id="warehouseDetails">
+                        📏 250m x 180m | 🌡️ 28°C | 💧 65% RH | 📊 Sử dụng: 75%
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-empty" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Trống</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-low" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Thấp</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-medium" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Trung bình</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-high" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Cao</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-full" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Đầy</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="cell-maintenance" style="width: 20px; height: 20px; border-radius: 4px;"></div>
+                        <span style="font-size: 12px;">Bảo trì</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warehouse-grid" id="warehouseGrid">
+                <!-- Grid sẽ được tạo bằng JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Nhập Hàng</h3>
+                <span class="close" onclick="closeModal('importModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="importForm" onsubmit="processImport(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Kho</label>
+                            <select class="form-control" id="importWarehouse" onchange="updateImportPositions()" required>
+                                <option value="">Chọn kho</option>
+                                <option value="A">Kho A - Nguyên liệu</option>
+                                <option value="B">Kho B - Thành phẩm</option>
+                                <option value="C">Kho C - Phụ liệu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Vị trí</label>
+                            <select class="form-control" id="importPosition" required>
+                                <option value="">Chọn vị trí</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sản phẩm</label>
+                            <select class="form-control" id="importProduct" required>
+                                <option value="">Chọn sản phẩm</option>
+                                <option value="Phân DAP">Phân DAP</option>
+                                <option value="Phân NPK">Phân NPK</option>
+                                <option value="Phân Urea">Phân Urea</option>
+                                <option value="Phân SA">Phân SA</option>
+                                <option value="Phân hữu cơ">Phân hữu cơ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số lượng (bao)</label>
+                            <input type="number" class="form-control" id="importQuantity" min="1" max="1000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nhà cung cấp</label>
+                            <select class="form-control" id="importSupplier" required>
+                                <option value="">Chọn nhà cung cấp</option>
+                                <option value="Công ty Phân bón Việt Nam">Công ty Phân bón Việt Nam</option>
+                                <option value="Tập đoàn Hóa chất Vinachem">Tập đoàn Hóa chất Vinachem</option>
+                                <option value="Công ty TNHH Phân bón Bình Điền">Công ty TNHH Phân bón Bình Điền</option>
+                                <option value="Công ty CP Phân bón Dầu khí Hà Bắc">Công ty CP Phân bón Dầu khí Hà Bắc</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số lô hàng</label>
+                            <input type="text" class="form-control" id="importBatch" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ghi chú</label>
+                        <textarea class="form-control" id="importNotes" rows="3" placeholder="Ghi chú về lô hàng..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-success" style="flex: 1;">
+                            <i class="fas fa-save"></i> Xác Nhận Nhập
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('importModal')">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-minus"></i> Xuất Hàng</h3>
+                <span class="close" onclick="closeModal('exportModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="exportForm" onsubmit="processExport(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Kho</label>
+                            <select class="form-control" id="exportWarehouse" onchange="updateExportPositions()" required>
+                                <option value="">Chọn kho</option>
+                                <option value="A">Kho A - Nguyên liệu</option>
+                                <option value="B">Kho B - Thành phẩm</option>
+                                <option value="C">Kho C - Phụ liệu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Vị trí</label>
+                            <select class="form-control" id="exportPosition" required>
+                                <option value="">Chọn vị trí</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Số lượng (bao)</label>
+                            <input type="number" class="form-control" id="exportQuantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Khách hàng</label>
+                            <select class="form-control" id="exportCustomer" required>
+                                <option value="">Chọn khách hàng</option>
+                                <option value="Agribank">Ngân hàng Nông nghiệp Việt Nam</option>
+                                <option value="Coop">Liên hiệp HTX Nông nghiệp</option>
+                                <option value="Vineco">Tập đoàn Vineco</option>
+                                <option value="Export">Xuất khẩu</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phương tiện vận chuyển</label>
+                            <select class="form-control" id="exportVehicle">
+                                <option value="truck-10t">Xe tải 10 tấn</option>
+                                <option value="truck-20t">Xe tải 20 tấn</option>
+                                <option value="container">Container 40 feet</option>
+                                <option value="train">Tàu hàng</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Số đơn hàng</label>
+                            <input type="text" class="form-control" id="exportOrderNumber">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ghi chú</label>
+                        <textarea class="form-control" id="exportNotes" rows="3" placeholder="Ghi chú về đơn xuất..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-danger" style="flex: 1;">
+                            <i class="fas fa-truck"></i> Xác Nhận Xuất
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('exportModal')">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Global State
+        let currentWarehouse = 'A';
+        let warehouseData = {
+            A: generateWarehouseData('A'),
+            B: generateWarehouseData('B'),
+            C: generateWarehouseData('C')
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            renderWarehouse(currentWarehouse);
+            updateDashboardStats();
+        });
+
+        // Update Date Time
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleString('vi-VN', { 
+                    year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+        }
+
+        // Generate Warehouse Data
+        function generateWarehouseData(warehouseCode) {
+            const data = {};
+            const products = ['Phân DAP', 'Phân NPK', 'Phân Urea', 'Phân SA', 'Phân hữu cơ'];
+            
+            for (let i = 1; i <= 140; i++) {
+                const positionCode = `${warehouseCode}${String(i).padStart(3, '0')}`;
+                const random = Math.random();
+                
+                let status, quantity, product;
+                if (random < 0.15) {
+                    status = 'empty';
+                    quantity = 0;
+                    product = '';
+                } else if (random < 0.05) {
+                    status = 'maintenance';
+                    quantity = 0;
+                    product = 'Bảo trì';
+                } else {
+                    quantity = Math.floor(Math.random() * 1000) + 1;
+                    product = products[Math.floor(Math.random() * products.length)];
+                    
+                    if (quantity < 200) status = 'low';
+                    else if (quantity < 500) status = 'medium';
+                    else if (quantity < 800) status = 'high';
+                    else status = 'full';
+                }
+                
+                data[positionCode] = {
+                    position: positionCode,
+                    status: status,
+                    quantity: quantity,
+                    product: product,
+                    lastUpdated: new Date().toISOString(),
+                    capacity: 1000
+                };
+            }
+            
+            return data;
+        }
+
+        // Switch Warehouse
+        function switchWarehouse(warehouse) {
+            currentWarehouse = warehouse;
+            
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update warehouse info
+            const titles = {
+                'A': 'Kho A - Nguyên Liệu Phân Bón',
+                'B': 'Kho B - Sản Phẩm Hoàn Thiện',
+                'C': 'Kho C - Phụ Liệu & Bao Bì'
+            };
+            
+            const details = {
+                'A': '📏 250m x 180m | 🌡️ 28°C | 💧 65% RH | 📊 Sử dụng: 75%',
+                'B': '📏 220m x 160m | 🌡️ 25°C | 💧 55% RH | 📊 Sử dụng: 82%',
+                'C': '📏 180m x 140m | 🌡️ 22°C | 💧 60% RH | 📊 Sử dụng: 68%'
+            };
+            
+            document.getElementById('warehouseTitle').textContent = titles[warehouse];
+            document.getElementById('warehouseDetails').textContent = details[warehouse];
+            
+            renderWarehouse(warehouse);
+        }
+
+        // Render Warehouse Grid
+        function renderWarehouse(warehouse) {
+            const grid = document.getElementById('warehouseGrid');
+            const data = warehouseData[warehouse];
+            grid.innerHTML = '';
+
+            for (let i = 1; i <= 140; i++) {
+                const positionCode = `${warehouse}${String(i).padStart(3, '0')}`;
+                const cellData = data[positionCode];
+                
+                const cell = document.createElement('div');
+                cell.className = `grid-cell cell-${cellData.status}`;
+                cell.textContent = positionCode;
+                cell.title = `${positionCode}: ${cellData.product} (${cellData.quantity}/${cellData.capacity})`;
+                cell.onclick = () => showCellDetails(cellData);
+                
+                grid.appendChild(cell);
+            }
+        }
+
+        // Show Cell Details
+        function showCellDetails(cellData) {
+            const message = `
+                Vị trí: ${cellData.position}
+                Sản phẩm: ${cellData.product || 'Trống'}
+                Số lượng: ${cellData.quantity}/${cellData.capacity} bao
+                Trạng thái: ${getStatusText(cellData.status)}
+                Cập nhật: ${new Date(cellData.lastUpdated).toLocaleString('vi-VN')}
+            `;
+            
+            showToast('Thông tin vị trí', message, 'info');
+        }
+
+        // Get Status Text
+        function getStatusText(status) {
+            const statusMap = {
+                'empty': 'Trống',
+                'low': 'Ít hàng',
+                'medium': 'Trung bình',
+                'high': 'Nhiều hàng',
+                'full': 'Đầy',
+                'maintenance': 'Bảo trì'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Modal Functions
+        function openImportModal() { document.getElementById('importModal').style.display = 'block'; }
+        function openExportModal() { document.getElementById('exportModal').style.display = 'block'; }
+        function openInventoryModal() { showToast('Thông báo', 'Chức năng kiểm kê đang được phát triển', 'info'); }
+        function openMaintenanceModal() { showToast('Thông báo', 'Chức năng bảo trì đang được phát triển', 'info'); }
+        function openReportsModal() { showToast('Thông báo', 'Chức năng báo cáo đang được phát triển', 'info'); }
+        function openStaffModal() { showToast('Thông báo', 'Chức năng quản lý nhân viên đang được phát triển', 'info'); }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Update Import Positions
+        function updateImportPositions() {
+            const warehouse = document.getElementById('importWarehouse').value;
+            const positionSelect = document.getElementById('importPosition');
+            positionSelect.innerHTML = '<option value="">Chọn vị trí</option>';
+
+            if (warehouse) {
+                const data = warehouseData[warehouse];
+                for (let i = 1; i <= 140; i++) {
+                    const positionCode = `${warehouse}${String(i).padStart(3, '0')}`;
+                    const cellData = data[positionCode];
+                    
+                    if (cellData.status !== 'full' && cellData.status !== 'maintenance') {
+                        const option = document.createElement('option');
+                        option.value = positionCode;
+                        option.textContent = `${positionCode} - ${cellData.quantity}/${cellData.capacity} bao`;
+                        positionSelect.appendChild(option);
+                    }
+                }
+            }
+        }
+
+        // Update Export Positions  
+        function updateExportPositions() {
+            const warehouse = document.getElementById('exportWarehouse').value;
+            const positionSelect = document.getElementById('exportPosition');
+            positionSelect.innerHTML = '<option value="">Chọn vị trí</option>';
+
+            if (warehouse) {
+                const data = warehouseData[warehouse];
+                for (let i = 1; i <= 140; i++) {
+                    const positionCode = `${warehouse}${String(i).padStart(3, '0')}`;
+                    const cellData = data[positionCode];
+                    
+                    if (cellData.quantity > 0 && cellData.status !== 'maintenance') {
+                        const option = document.createElement('option');
+                        option.value = positionCode;
+                        option.textContent = `${positionCode} - ${cellData.product} (${cellData.quantity} bao)`;
+                        positionSelect.appendChild(option);
+                    }
+                }
+            }
+        }
+
+        // Process Import
+        function processImport(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Get form values
+            const warehouse = document.getElementById('importWarehouse').value;
+            const position = document.getElementById('importPosition').value;
+            const product = document.getElementById('importProduct').value;
+            const quantity = parseInt(document.getElementById('importQuantity').value);
+            const supplier = document.getElementById('importSupplier').value;
+            const batch = document.getElementById('importBatch').value;
+            
+            // Update warehouse data
+            const cellData = warehouseData[warehouse][position];
+            cellData.quantity += quantity;
+            cellData.product = product;
+            cellData.lastUpdated = new Date().toISOString();
+            
+            // Update status based on new quantity
+            const ratio = cellData.quantity / cellData.capacity;
+            if (ratio >= 0.95) cellData.status = 'full';
+            else if (ratio >= 0.7) cellData.status = 'high';
+            else if (ratio >= 0.3) cellData.status = 'medium';
+            else cellData.status = 'low';
+            
+            // Show success message
+            showToast('Nhập hàng thành công', 
+                `Đã nhập ${quantity} bao ${product} vào vị trí ${position}`, 'success');
+            
+            // Update display
+            renderWarehouse(currentWarehouse);
+            updateDashboardStats();
+            closeModal('importModal');
+            document.getElementById('importForm').reset();
+        }
+
+        // Process Export
+        function processExport(event) {
+            event.preventDefault();
+            
+            const warehouse = document.getElementById('exportWarehouse').value;
+            const position = document.getElementById('exportPosition').value;
+            const quantity = parseInt(document.getElementById('exportQuantity').value);
+            const customer = document.getElementById('exportCustomer').value;
+            
+            const cellData = warehouseData[warehouse][position];
+            
+            if (cellData.quantity < quantity) {
+                showToast('Lỗi', 'Không đủ hàng để xuất!', 'error');
+                return;
+            }
+            
+            // Update warehouse data
+            cellData.quantity -= quantity;
+            cellData.lastUpdated = new Date().toISOString();
+            
+            // Update status
+            if (cellData.quantity === 0) {
+                cellData.status = 'empty';
+                cellData.product = '';
+            } else {
+                const ratio = cellData.quantity / cellData.capacity;
+                if (ratio >= 0.7) cellData.status = 'high';
+                else if (ratio >= 0.3) cellData.status = 'medium';
+                else cellData.status = 'low';
+            }
+            
+            showToast('Xuất hàng thành công', 
+                `Đã xuất ${quantity} bao từ vị trí ${position}`, 'success');
+            
+            renderWarehouse(currentWarehouse);
+            updateDashboardStats();
+            closeModal('exportModal');
+            document.getElementById('exportForm').reset();
+        }
+
+        // Update Dashboard Stats
+        function updateDashboardStats() {
+            let totalPositions = 0, occupiedPositions = 0, maintenanceCount = 0;
+            
+            Object.values(warehouseData).forEach(warehouse => {
+                Object.values(warehouse).forEach(cell => {
+                    totalPositions++;
+                    if (cell.quantity > 0) occupiedPositions++;
+                    if (cell.status === 'maintenance') maintenanceCount++;
+                });
+            });
+            
+            const utilizationRate = Math.round((occupiedPositions / totalPositions) * 100);
+            
+            document.getElementById('totalPositions').textContent = totalPositions;
+            document.getElementById('occupiedPositions').textContent = occupiedPositions;
+            document.getElementById('utilizationRate').textContent = utilizationRate + '%';
+            document.getElementById('maintenanceCount').textContent = maintenanceCount;
+        }
+
+        // Toast Notification System
+        function showToast(title, message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            
+            toast.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 5px;">${title}</div>
+                        <div style="font-size: 14px; white-space: pre-line;">${message}</div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="border: none; background: none; font-size: 18px; cursor: pointer; color: #6c757d;">×</button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

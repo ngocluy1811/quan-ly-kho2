@@ -1,0 +1,4492 @@
+<!DOCTYPE html>
+<html lang="vi" class="lenis lenis-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch Vụ Kế Toán Chuyên Nghiệp - Thu Trang Accounting</title>
+    <meta name="description" content="Dịch vụ kế toán chuyên nghiệp, báo cáo tài chính chính xác, tư vấn thuế và quản lý doanh nghiệp hiệu quả">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- SMTP.js for direct email sending -->
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    
+    <style>
+        /* Money Rain Animation từ index3 */
+        .money-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .money {
+            position: absolute;
+            color: var(--success);
+            font-size: 24px;
+            font-weight: bold;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Zalo Button từ index3 */
+        .zalo-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: linear-gradient(135deg, #0068ff, #00a8ff);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            box-shadow: 0 8px 30px rgba(0, 104, 255, 0.4);
+            animation: pulseZalo 2s infinite;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .zalo-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(0, 104, 255, 0.6);
+        }
+
+        @keyframes pulseZalo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Hero Carousel từ index3 - Kết hợp với dark theme */
+        .hero-carousel {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--background);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: scale(1.1);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Hero Video Styles - Siêu đẹp và rõ nét */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.8) contrast(1.2) saturate(1.3);
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+            /* Fallback khi video không load */
+            background: linear-gradient(135deg, 
+                rgba(15, 23, 42, 0.9) 0%, 
+                rgba(30, 41, 59, 0.8) 50%, 
+                rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        .carousel-slide:hover .hero-video {
+            transform: scale(1.08);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(15, 23, 42, 0.6) 0%,
+                rgba(30, 41, 59, 0.4) 50%,
+                rgba(15, 23, 42, 0.7) 100%
+            );
+            z-index: -1;
+        }
+
+        /* Responsive cho video */
+        @media (max-width: 768px) {
+            .hero-video {
+                transform: scale(1.1);
+                filter: brightness(0.7) contrast(1.1) saturate(1.2);
+            }
+            
+            .video-overlay {
+                background: linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.8) 0%,
+                    rgba(30, 41, 59, 0.6) 50%,
+                    rgba(15, 23, 42, 0.9) 100%
+                );
+            }
+        }
+
+        /* Slide Backgrounds - Updated với dark theme */
+        .slide-1 {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(30, 64, 175, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.8)),
+                        radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+
+        .slide-4 {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.9), rgba(126, 34, 206, 0.8)),
+                        radial-gradient(circle at 30% 70%, rgba(255, 215, 0, 0.3) 0%, transparent 50%);
+        }
+
+        .slide-5 {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(79, 70, 229, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="0" y="0" width="40" height="40" fill="rgba(255,255,255,0.05)"/><rect x="40" y="40" width="40" height="40" fill="rgba(255,255,255,0.05)"/></svg>');
+        }
+
+        /* Navigation Arrows cho Carousel */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-arrow.prev {
+            left: 2rem;
+        }
+
+        .carousel-arrow.next {
+            right: 2rem;
+        }
+
+        /* Carousel Navigation Dots */
+        .carousel-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Hiệu ứng con trỏ siêu đẹp và xịn xò */
+        body {
+            cursor: none; /* Ẩn cursor mặc định */
+        }
+
+        /* Khôi phục cursor cho form elements */
+        input, textarea, select, button, a {
+            cursor: none !important;
+        }
+
+        .mouse-trail {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.8) 0%, rgba(59, 130, 246, 0.4) 40%, transparent 70%);
+            opacity: 0.9;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            border: 2px solid rgba(59, 130, 246, 0.6);
+            box-shadow: 
+                0 0 20px rgba(59, 130, 246, 0.8),
+                0 0 40px rgba(59, 130, 246, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1e40af, #1d4ed8);
+            pointer-events: none;
+            z-index: 100000;
+            transform: translate(-50%, -50%);
+            transition: all 0.05s ease-out;
+            box-shadow: 
+                0 0 15px rgba(59, 130, 246, 1),
+                0 0 30px rgba(59, 130, 246, 0.6),
+                0 0 45px rgba(59, 130, 246, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hiệu ứng khi hover các elements */
+        .cursor-hover .mouse-trail {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.9) 0%, rgba(16, 185, 129, 0.5) 40%, transparent 70%);
+            border-color: rgba(16, 185, 129, 0.8);
+            box-shadow: 
+                0 0 25px rgba(16, 185, 129, 1),
+                0 0 50px rgba(16, 185, 129, 0.6),
+                0 0 75px rgba(16, 185, 129, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease-out;
+        }
+
+        .cursor-hover .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #10b981, #059669, #047857);
+            box-shadow: 
+                0 0 20px rgba(16, 185, 129, 1),
+                0 0 40px rgba(16, 185, 129, 0.8),
+                0 0 60px rgba(16, 185, 129, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.15s ease-out;
+        }
+
+        /* Hiệu ứng khi click - Nhanh hơn */
+        .cursor-click .mouse-trail {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.9) 0%, rgba(239, 68, 68, 0.6) 40%, transparent 70%);
+            border-color: rgba(239, 68, 68, 1);
+            box-shadow: 
+                0 0 30px rgba(239, 68, 68, 1),
+                0 0 60px rgba(239, 68, 68, 0.8),
+                0 0 90px rgba(239, 68, 68, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.4);
+            transition: all 0.1s ease-out;
+        }
+
+        .cursor-click .cursor-dot {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c);
+            box-shadow: 
+                0 0 25px rgba(239, 68, 68, 1),
+                0 0 50px rgba(239, 68, 68, 0.8),
+                0 0 75px rgba(239, 68, 68, 0.4);
+            transition: all 0.1s ease-out;
+        }
+
+        /* Hiệu ứng cho text/input elements - Cải thiện */
+        .cursor-text .mouse-trail {
+            width: 4px;
+            height: 25px;
+            border-radius: 2px;
+            background: linear-gradient(0deg, var(--accent), var(--accent-light));
+            animation: cursorBlink 1.2s ease-in-out infinite;
+            transition: all 0.1s ease-out;
+        }
+
+        .cursor-text .cursor-dot {
+            opacity: 0;
+            transition: opacity 0.1s ease-out;
+        }
+
+        /* Hiệu ứng trong modal */
+        .modal .mouse-trail,
+        .modal .cursor-dot {
+            z-index: 100001 !important;
+            opacity: 1 !important;
+        }
+
+        /* Đảm bảo cursor luôn hiển thị trong modal */
+        .modal-open .mouse-trail,
+        .modal-open .cursor-dot {
+            z-index: 100001 !important;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        /* Ripple effect trong modal */
+        .modal .ripple {
+            z-index: 99998 !important;
+        }
+
+        @keyframes cursorBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.4; }
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes cursorParticle {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0) translate(50px, 50px);
+                opacity: 0;
+            }
+        }
+
+        /* Ripple effect khi click */
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9997;
+            animation: rippleEffect 0.6s linear;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: translate(-50%, -50%) scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Magnetic effect cho interactive elements */
+        .magnetic {
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Particle system cho background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleMove 20s linear infinite;
+        }
+
+        @keyframes particleMove {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glow effect khi hover */
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+
+        .glow-on-hover:hover {
+            box-shadow: 0 0 30px var(--accent), 0 0 60px var(--accent), 0 0 90px var(--accent);
+            transform: translateY(-5px);
+        }
+
+        /* Text reveal animation */
+        .text-reveal {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .text-reveal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: textShine 2s infinite;
+        }
+
+        @keyframes textShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* 3D Card flip effect */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            min-height: 450px; /* Đảm bảo flip card có chiều cao tối thiểu */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 450px; /* Đảm bảo inner container có chiều cao đủ */
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            min-height: 450px; /* Đảm bảo cả 2 mặt đều có chiều cao đủ */
+            backface-visibility: hidden;
+            border-radius: var(--border-radius-lg);
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 3rem 2rem; /* Tăng padding để nội dung được bố trí tốt hơn */
+            min-height: 450px; /* Đảm bảo mặt sau cũng có chiều cao đủ */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --background: #0f172a;
+            --background-light: #1e293b;
+            --surface: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+            --border-light: #475569;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            --gradient-secondary: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-accent: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--background);
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            background: var(--gradient-primary);
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: -5s;
+            background: var(--gradient-secondary);
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            left: 60%;
+            animation-delay: -10s;
+            background: var(--gradient-accent);
+        }
+
+        .shape:nth-child(4) {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            right: 30%;
+            animation-delay: -15s;
+            background: var(--gradient-primary);
+        }
+
+        .shape:nth-child(5) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 20%;
+            animation-delay: -20s;
+            background: var(--gradient-secondary);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(270deg);
+            }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation - Dynamic iPhone-style nhỏ gọn đẹp */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+            box-shadow: none;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            padding: 1.5rem 0;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .navbar.scrolled {
+            background: transparent !important;
+            backdrop-filter: none !important;
+            box-shadow: none !important;
+            border: none !important;
+            padding: 0.4rem 0 !important;
+            border-radius: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            transform: translateY(10px) !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+
+        .navbar.hidden {
+            transform: translateY(-30%) !important;
+            opacity: 0.9 !important;
+            padding: 0.5rem 0 !important;
+        }
+
+        /* Container nhỏ gọn iPhone-style */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: transparent;
+            width: 100%;
+        }
+
+        .navbar.scrolled .nav-container {
+            padding: 0.5rem 1.2rem;
+            max-width: fit-content;
+            margin: 0 auto;
+            width: auto;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px) saturate(180%);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+        }
+
+        .navbar.hidden .nav-container {
+            padding: 0.7rem 1.5rem;
+            max-width: 1000px;
+            transform: scale(0.95);
+        }
+
+        .nav-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-right: 1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .navbar.scrolled .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .navbar.hidden .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .navbar.scrolled .nav-menu {
+            gap: 1.2rem;
+        }
+
+        .navbar.hidden .nav-menu {
+            gap: 1.4rem;
+        }
+
+        .nav-menu a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .navbar.scrolled .nav-menu a {
+            font-size: 0.85rem;
+            color: #2d3748 !important;
+            font-weight: 600;
+        }
+
+        .navbar.scrolled .nav-menu a:hover {
+            color: #3b82f6 !important;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .navbar.scrolled .nav-cta {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            font-size: 1.3rem;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Enhanced dynamic sizing cho iPhone-style */
+        .navbar.hidden .nav-cta {
+            padding: 0.55rem 1.1rem !important;
+            font-size: 0.9rem !important;
+            border-radius: 8px !important;
+        }
+
+        .navbar.hidden .mobile-menu-btn {
+            font-size: 1.2rem !important;
+        }
+
+        /* Navbar Advanced Glass Effect - iPhone-style */
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+        }
+
+        .navbar.scrolled::before {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            opacity: 1;
+        }
+
+        /* Mobile responsive - Điều chỉnh cho hiển thị tốt */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1.2rem 0;
+            }
+            
+            .nav-container {
+                padding: 1rem 1.5rem;
+                max-width: 100%;
+            }
+            
+            .navbar.scrolled .nav-container {
+                padding: 0.6rem 1.5rem;
+            }
+            
+            .nav-content {
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-brand {
+                font-size: 1rem;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .nav-menu {
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .navbar.scrolled .nav-menu a {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .navbar.scrolled .nav-cta {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            font-size: 1.3rem;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Navbar Glass Effect Enhancement */
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0.02) 100%
+            );
+            pointer-events: none;
+        }
+
+        .navbar.scrolled::before {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.08) 50%,
+                rgba(255, 255, 255, 0.03) 100%
+            );
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(248, 250, 252, 0.1);
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 250, 252, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Cards in Hero */
+        .floating-cards {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(248, 250, 252, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            opacity: 0.7;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: -2s;
+        }
+
+        .floating-card:nth-child(3) {
+            top: 30%;
+            right: 20%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(248, 250, 252, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            min-height: 450px; /* Tăng chiều cao từ mặc định lên 450px */
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-features {
+            list-style: none;
+        }
+
+        .card-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Stats Section - Fix visibility */
+        .stats-section {
+            background: var(--background-light);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+            margin-top: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(248, 250, 252, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Service Modal Styles từ index3 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--background);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: var(--border-radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            z-index: 10001;
+        }
+
+        .modal-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: none;
+            z-index: 10002;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            transform: scale(1.2);
+            color: #ff6b6b;
+        }
+
+        .service-details {
+            margin-bottom: 2rem;
+        }
+
+        .service-details h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-details li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-details li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-zalo {
+            background: linear-gradient(135deg, #0068ff, #00a8ff);
+            color: white;
+        }
+
+        .btn-phone {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--background-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(248, 250, 252, 0.05);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: rgba(248, 250, 252, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(248, 250, 252, 0.95);
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            color: #1e293b;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        /* ĐẶC BIỆT CHO INPUT VÀ TEXTAREA - MÀU CHỮ ĐEN RÕ RÀNG */
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.98);
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        /* ĐẶC BIỆT CHO SELECT - MÀU SẮC RÕ RÀNG HƠN */
+        .form-group select {
+            background: rgba(255, 255, 255, 0.98);
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: white;
+            color: #1e293b;
+            padding: 0.5rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 1001;
+            transition: width 0.25s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-cards {
+                display: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        /* Fade in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Particle effects */
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Money Rain từ index3 -->
+    <div class="money-rain" id="moneyRain"></div>
+
+    <!-- Floating Zalo Button từ index3 -->
+    <a href="https://zalo.me/0937739771" class="zalo-float" target="_blank" title="Chat với chúng tôi qua Zalo">
+        <i class="fab fa-facebook-messenger"></i>
+    </a>
+
+    <!-- Mouse Trail Effect -->
+    <div class="mouse-trail" id="mouseTrail"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Particles System -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <!-- Grid Pattern -->
+    <div class="grid-pattern"></div>
+
+    <!-- Navigation - Khôi phục như index3 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Thu Trang Accounting</a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#services">Dịch vụ</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+            
+            <a href="https://zalo.me/0937739771" class="nav-cta" target="_blank">
+                <i class="fab fa-facebook-messenger"></i>
+                Chat Zalo
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel Section - 5 Video Slides Siêu Đẹp -->
+    <section class="hero-carousel" id="home">
+        <div class="carousel-container">
+            <!-- Slide 1: Dịch Vụ Kế Toán -->
+            <div class="carousel-slide slide-1 active">
+                <video autoplay muted loop class="hero-video">
+                    <source src="https://videos.pexels.com/video-files/6200333/6200333-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="floating-cards">
+                    <div class="floating-card">
+                        <i class="fas fa-chart-line" style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600;">Báo cáo chính xác</div>
+                    </div>
+                    <div class="floating-card">
+                        <i class="fas fa-shield-alt" style="font-size: 1.5rem; color: var(--success); margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600;">Bảo mật tuyệt đối</div>
+                    </div>
+                    <div class="floating-card">
+                        <i class="fas fa-clock" style="font-size: 1.5rem; color: var(--warning); margin-bottom: 0.5rem;"></i>
+                        <div style="font-weight: 600;">Hỗ trợ 24/7</div>
+                    </div>
+                </div>
+                
+                <div class="container">
+                    <div class="hero-content fade-in">
+                        <div class="hero-badge text-reveal">
+                            <i class="fas fa-star"></i>
+                            Dịch vụ kế toán được tin cậy #1
+                        </div>
+                        <h1 class="hero-title">
+                            Giải Pháp Kế Toán
+                            <br>Chuyên Nghiệp & Hiệu Quả
+                        </h1>
+                        <p class="hero-subtitle">
+                            Cung cấp dịch vụ kế toán toàn diện, báo cáo tài chính chính xác và tư vấn thuế chuyên sâu. 
+                            Đối tác đáng tin cậy cho sự phát triển bền vững của doanh nghiệp bạn.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="https://zalo.me/0937739771" class="btn-primary magnetic glow-on-hover" target="_blank">
+                                <i class="fab fa-facebook-messenger"></i>
+                                Chat Zalo Ngay
+                            </a>
+                            <a href="#about" class="btn-secondary magnetic">
+                                <i class="fas fa-play"></i>
+                                Tìm hiểu thêm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Khai Báo Thuế -->
+            <div class="carousel-slide slide-2">
+                <video autoplay muted loop class="hero-video">
+                    <source src="https://videos.pexels.com/video-files/6801874/6801874-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-badge text-reveal">
+                            <i class="fas fa-calculator"></i>
+                            Khai báo thuế chuyên nghiệp
+                        </div>
+                        <h1 class="hero-title">Khai Báo Thuế Đúng Hạn</h1>
+                        <p class="hero-subtitle">
+                            Hỗ trợ khai báo thuế VAT, TNDN, TNCN chính xác 100%, không lo trễ hạn hay sai sót
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="tel:0937739771" class="btn-primary magnetic glow-on-hover">
+                                <i class="fas fa-phone"></i>
+                                Gọi Tư Vấn: 0937 739 771
+                            </a>
+                            <a href="#contact" class="btn-secondary magnetic">
+                                <i class="fas fa-calendar"></i>
+                                Đặt Lịch Hẹn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Báo Cáo Tài Chính -->
+            <div class="carousel-slide slide-3">
+                <video autoplay muted loop class="hero-video">
+                    <source src="https://videos.pexels.com/video-files/6963944/6963944-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-badge text-reveal">
+                            <i class="fas fa-chart-bar"></i>
+                            Báo cáo tài chính chuẩn mực
+                        </div>
+                        <h1 class="hero-title">Báo Cáo Tài Chính Chuyên Nghiệp</h1>
+                        <p class="hero-subtitle">
+                            Lập báo cáo tài chính theo chuẩn mực Việt Nam, minh bạch và đáng tin cậy
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="mailto:thutrang.orient@gmail.com" class="btn-primary magnetic glow-on-hover">
+                                <i class="fas fa-envelope"></i>
+                                Gửi Email Tư Vấn
+                            </a>
+                            <a href="#services" class="btn-secondary magnetic">
+                                <i class="fas fa-chart-line"></i>
+                                Xem Dịch Vụ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Tư Vấn Doanh Nghiệp -->
+            <div class="carousel-slide slide-4">
+                <video autoplay muted loop class="hero-video">
+                    <source src="https://videos.pexels.com/video-files/5380366/5380366-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-badge text-reveal">
+                            <i class="fas fa-lightbulb"></i>
+                            Tư vấn chuyên nghiệp
+                        </div>
+                        <h1 class="hero-title">Tư Vấn Doanh Nghiệp Toàn Diện</h1>
+                        <p class="hero-subtitle">
+                            Hỗ trợ thành lập doanh nghiệp, tối ưu hóa thuế và quản lý tài chính hiệu quả
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="https://zalo.me/0937739771" class="btn-primary magnetic glow-on-hover" target="_blank">
+                                <i class="fab fa-facebook-messenger"></i>
+                                Tư Vấn Miễn Phí
+                            </a>
+                            <a href="#services" class="btn-secondary magnetic">
+                                <i class="fas fa-briefcase"></i>
+                                Dịch Vụ Doanh Nghiệp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Kế Toán Điện Tử -->
+            <div class="carousel-slide slide-5">
+                <video autoplay muted loop class="hero-video">
+                    <source src="https://videos.pexels.com/video-files/3191836/3191836-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-badge text-reveal">
+                            <i class="fas fa-digital-tachograph"></i>
+                            Chuyển đổi số toàn diện
+                        </div>
+                        <h1 class="hero-title">Kế Toán Điện Tử Hiện Đại</h1>
+                        <p class="hero-subtitle">
+                            Ứng dụng công nghệ 4.0 trong kế toán, hóa đơn điện tử và báo cáo tự động
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="tel:0937739771" class="btn-primary magnetic glow-on-hover">
+                                <i class="fas fa-rocket"></i>
+                                Khởi Đầu Ngay
+                            </a>
+                            <a href="#contact" class="btn-secondary magnetic">
+                                <i class="fas fa-laptop"></i>
+                                Demo Phần Mềm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Dots - 5 dots cho 5 slides -->
+        <div class="carousel-nav">
+            <div class="nav-dot active magnetic" data-slide="0"></div>
+            <div class="nav-dot magnetic" data-slide="1"></div>
+            <div class="nav-dot magnetic" data-slide="2"></div>
+            <div class="nav-dot magnetic" data-slide="3"></div>
+            <div class="nav-dot magnetic" data-slide="4"></div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="carousel-arrow prev magnetic">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-arrow next magnetic">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-badge">
+                    <i class="fas fa-users"></i>
+                    Về chúng tôi
+                </div>
+                <h2 class="section-title">Đối Tác Tin Cậy Của Bạn</h2>
+                <p class="section-subtitle">
+                    Với hơn 10 năm kinh nghiệm, chúng tôi tự hào là đội ngũ kế toán chuyên nghiệp, 
+                    cam kết mang đến dịch vụ chất lượng cao nhất cho khách hàng.
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card fade-in flip-card magnetic">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h3 class="card-title">Kinh Nghiệm Dày Dặn</h3>
+                            <p class="card-description">
+                                Hơn 10 năm kinh nghiệm trong lĩnh vực kế toán, tài chính với đội ngũ chuyên gia giàu kinh nghiệm.
+                            </p>
+                            <ul class="card-features">
+                                <li>Đội ngũ kế toán viên chuyên nghiệp</li>
+                                <li>Cập nhật liên tục các quy định mới</li>
+                                <li>Phục vụ hàng trăm doanh nghiệp</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Chuyên Gia Kế Toán</h3>
+                            <p>Võ Thị Thu Trang - 20+ năm kinh nghiệm</p>
+                            <a href="https://zalo.me/0937739771" class="btn-primary" target="_blank">
+                                <i class="fab fa-facebook-messenger"></i> Chat Ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card fade-in flip-card magnetic">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 class="card-title">Chính Xác & Đáng Tin Cậy</h3>
+                            <p class="card-description">
+                                Cam kết độ chính xác 100% trong mọi báo cáo tài chính và tuân thủ nghiêm ngặt các quy định pháp luật.
+                            </p>
+                            <ul class="card-features">
+                                <li>Kiểm tra kép mọi báo cáo</li>
+                                <li>Tuân thủ chuẩn mực kế toán</li>
+                                <li>Bảo mật thông tin tuyệt đối</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Đảm Bảo Chất Lượng</h3>
+                            <p>99% độ chính xác - 500+ khách hàng tin tưởng</p>
+                            <a href="tel:0937739771" class="btn-primary">
+                                <i class="fas fa-phone"></i> Gọi Ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card fade-in flip-card magnetic">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="card-title">Hiệu Quả & Nhanh Chóng</h3>
+                            <p class="card-description">
+                                Quy trình làm việc tối ưu hóa, giao báo cáo đúng thời hạn và hỗ trợ khách hàng 24/7.
+                            </p>
+                            <ul class="card-features">
+                                <li>Giao báo cáo đúng hạn</li>
+                                <li>Hỗ trợ trực tuyến 24/7</li>
+                                <li>Phản hồi nhanh chóng</li>
+                            </ul>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Hỗ Trợ 24/7</h3>
+                            <p>Luôn sẵn sàng phục vụ mọi lúc mọi nơi</p>
+                            <a href="mailto:thutrang.orient@gmail.com" class="btn-primary">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-badge">
+                    <i class="fas fa-cogs"></i>
+                    Dịch vụ
+                </div>
+                <h2 class="section-title">Dịch Vụ Của Chúng Tôi</h2>
+                <p class="section-subtitle">
+                    Cung cấp đầy đủ các dịch vụ kế toán từ cơ bản đến nâng cao, 
+                    phù hợp với mọi quy mô doanh nghiệp.
+                </p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('ketoan-tonghop')">
+                    <div class="card-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="card-title">Kế Toán Tổng Hợp</h3>
+                    <p class="card-description">
+                        Dịch vụ kế toán toàn diện cho doanh nghiệp, đảm bảo tuân thủ đầy đủ các quy định pháp luật.
+                    </p>
+                    <ul class="card-features">
+                        <li>Ghi sổ kế toán theo quy định</li>
+                        <li>Lập báo cáo tài chính định kỳ</li>
+                        <li>Quản lý chứng từ kế toán</li>
+                        <li>Tư vấn chính sách kế toán</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('bao-cao-tai-chinh')">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="card-title">Báo Cáo Tài Chính</h3>
+                    <p class="card-description">
+                        Lập và phân tích báo cáo tài chính chuyên nghiệp, cung cấp thông tin chính xác cho việc ra quyết định.
+                    </p>
+                    <ul class="card-features">
+                        <li>Bảng cân đối kế toán</li>
+                        <li>Báo cáo kết quả kinh doanh</li>
+                        <li>Báo cáo lưu chuyển tiền tệ</li>
+                        <li>Thuyết minh báo cáo tài chính</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('khai-bao-thue')">
+                    <div class="card-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="card-title">Tư Vấn Thuế</h3>
+                    <p class="card-description">
+                        Tư vấn và hỗ trợ thực hiện nghĩa vụ thuế, tối ưu hóa chi phí thuế hợp pháp cho doanh nghiệp.
+                    </p>
+                    <ul class="card-features">
+                        <li>Tư vấn quy định thuế mới nhất</li>
+                        <li>Lập tờ khai thuế các loại</li>
+                        <li>Tối ưu hóa thuế hợp pháp</li>
+                        <li>Giải quyết tranh chấp thuế</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('quan-ly-tai-chinh')">
+                    <div class="card-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3 class="card-title">Quản Lý Tài Chính</h3>
+                    <p class="card-description">
+                        Tư vấn quản lý tài chính hiệu quả, phân tích tình hình tài chính và đưa ra các giải pháp tối ưu.
+                    </p>
+                    <ul class="card-features">
+                        <li>Phân tích tình hình tài chính</li>
+                        <li>Lập kế hoạch tài chính</li>
+                        <li>Quản lý dòng tiền</li>
+                        <li>Tư vấn đầu tư tài chính</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('thanh-lap-doanh-nghiep')">
+                    <div class="card-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="card-title">Thành Lập Doanh Nghiệp</h3>
+                    <p class="card-description">
+                        Hỗ trợ thủ tục thành lập công ty nhanh chóng, từ A-Z với chi phí hợp lý nhất.
+                    </p>
+                    <ul class="card-features">
+                        <li>Đăng ký kinh doanh</li>
+                        <li>Xin giấy phép hoạt động</li>
+                        <li>Mở tài khoản ngân hàng</li>
+                        <li>Tư vấn pháp lý</li>
+                    </ul>
+                </div>
+                
+                <div class="card fade-in magnetic glow-on-hover" onclick="openServiceModal('ke-toan-dien-tu')">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="card-title">Kế Toán Điện Tử</h3>
+                    <p class="card-description">
+                        Triển khai hệ thống kế toán số hóa, phần mềm hiện đại cho doanh nghiệp.
+                    </p>
+                    <ul class="card-features">
+                        <li>Hóa đơn điện tử</li>
+                        <li>Sổ sách điện tử</li>
+                        <li>Báo cáo tự động</li>
+                        <li>Đào tạo sử dụng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats-section" id="stats">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-badge">
+                    <i class="fas fa-trophy"></i>
+                    Thành tích
+                </div>
+                <h2 class="section-title">Những Con Số Ấn Tượng</h2>
+                <p class="section-subtitle">
+                    Niềm tin của khách hàng chính là động lực để chúng tôi không ngừng phát triển và hoàn thiện.
+                </p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Khách hàng tin tưởng</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Năm kinh nghiệm</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="1000">0</div>
+                    <div class="stat-label">Báo cáo hoàn thành</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-label">Hỗ trợ 24/7</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-badge">
+                    <i class="fas fa-envelope"></i>
+                    Liên hệ
+                </div>
+                <h2 class="section-title">Kết Nối Với Chúng Tôi</h2>
+                <p class="section-subtitle">
+                    Hãy để chúng tôi hỗ trợ bạn tối ưu hóa công tác kế toán và tài chính doanh nghiệp.
+                </p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Thông Tin Liên Hệ</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn với mọi vấn đề về kế toán và tài chính.
+                    </p>
+                    
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong style="color: var(--text-primary);">Địa chỉ:</strong><br>
+                                <span style="color: var(--text-secondary);">A19.04 - Block A, Chung Cư Marina, Vĩnh Phú 10, Thuận An, Bình Dương</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <strong style="color: var(--text-primary);">Điện thoại:</strong><br>
+                                <span style="color: var(--text-secondary);">0937 739 771</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong style="color: var(--text-primary);">Email:</strong><br>
+                                <span style="color: var(--text-secondary);">thutrang.orient@gmail.com</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fab fa-facebook-messenger"></i>
+                            </div>
+                            <div>
+                                <strong style="color: var(--text-primary);">Zalo:</strong><br>
+                                <span style="color: var(--text-secondary);">0937 739 771</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <form class="contact-form fade-in" id="contactForm">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-primary); font-size: 1.5rem;">
+                        <i class="fas fa-paper-plane"></i>
+                        Gửi Yêu Cầu Tư Vấn
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Họ và tên *</label>
+                        <input type="text" id="name" name="name" required placeholder="Nhập họ và tên của bạn">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0123 456 789">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Tên công ty</label>
+                        <input type="text" id="company" name="company" placeholder="Công ty của bạn">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Dịch vụ quan tâm</label>
+                        <select id="service" name="service">
+                            <option value="">Chọn dịch vụ</option>
+                            <option value="ketoan-tonghop">Kế toán tổng hợp</option>
+                            <option value="baocao-taichinh">Báo cáo tài chính</option>
+                            <option value="tuvan-thue">Tư vấn thuế</option>
+                            <option value="quanly-taichinh">Quản lý tài chính</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Nội dung *</label>
+                        <textarea id="message" name="message" rows="4" required 
+                                placeholder="Mô tả chi tiết nhu cầu của bạn..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Gửi yêu cầu
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Thu Trang Accounting</h4>
+                    <p>Đối tác tin cậy trong mọi vấn đề kế toán và tài chính doanh nghiệp. Chúng tôi cam kết mang đến dịch vụ chất lượng cao nhất với sự chuyên nghiệp và tận tâm.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Dịch vụ</h4>
+                    <a href="#services">Kế toán tổng hợp</a>
+                    <a href="#services">Báo cáo tài chính</a>
+                    <a href="#services">Tư vấn thuế</a>
+                    <a href="#services">Quản lý tài chính</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên hệ</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> A19.04 - Block A, Chung Cư Marina, Vĩnh Phú 10, Thuận An, Bình Dương</p>
+                    <p><i class="fas fa-phone"></i> 0937 739 771</p>
+                    <p><i class="fas fa-envelope"></i> thutrang.orient@gmail.com</p>
+                    <p><i class="fab fa-facebook-messenger"></i> Zalo: 0937 739 771</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Giờ làm việc</h4>
+                    <p>Thứ 2 - Thứ 6: 8:00 - 17:30</p>
+                    <p>Thứ 7: 8:00 - 12:00</p>
+                    <p>Chủ nhật: Nghỉ</p>
+                    <p style="margin-top: 1rem; color: var(--accent); font-weight: 600;">
+                        <i class="fas fa-clock"></i> Hỗ trợ khẩn cấp 24/7
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Thu Trang Accounting. Tất cả quyền được bảo lưu. | Thiết kế bởi Võ Thị Thu Trang</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modals từ index3 -->
+    <div id="ketoan-tonghop" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-calculator modal-icon"></i>
+                <h2 class="modal-title">Kế Toán Tổng Hợp</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-list-check"></i> Dịch Vụ Bao Gồm</h3>
+                    <ul>
+                        <li>Ghi sổ kế toán theo Thông tư 200/2014/TT-BTC</li>
+                        <li>Lập báo cáo tài chính hàng tháng, quý, năm</li>
+                        <li>Quản lý và lưu trữ chứng từ kế toán</li>
+                        <li>Tư vấn chính sách kế toán phù hợp</li>
+                        <li>Kiểm tra và đối chiếu số liệu</li>
+                        <li>Hỗ trợ thanh tra, kiểm tra thuế</li>
+                    </ul>
+                </div>
+                
+                <div class="service-details">
+                    <h3><i class="fas fa-clock"></i> Quy Trình Thực Hiện</h3>
+                    <ul>
+                        <li>Tiếp nhận và sắp xếp chứng từ</li>
+                        <li>Ghi sổ kế toán chi tiết</li>
+                        <li>Lập báo cáo tài chính</li>
+                        <li>Kiểm tra và hoàn thiện</li>
+                        <li>Nộp báo cáo cho khách hàng</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bao-cao-tai-chinh" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-chart-line modal-icon"></i>
+                <h2 class="modal-title">Báo Cáo Tài Chính</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-chart-bar"></i> Các Báo Cáo Chính</h3>
+                    <ul>
+                        <li>Bảng cân đối kế toán (B01-DN)</li>
+                        <li>Báo cáo kết quả hoạt động kinh doanh (B02-DN)</li>
+                        <li>Báo cáo lưu chuyển tiền tệ (B03-DN)</li>
+                        <li>Thuyết minh báo cáo tài chính (B09-DN)</li>
+                        <li>Báo cáo tình hình quản trị (nếu có)</li>
+                    </ul>
+                </div>
+                
+                <div class="service-details">
+                    <h3><i class="fas fa-tasks"></i> Quy Trình Lập Báo Cáo</h3>
+                    <ul>
+                        <li>Thu thập và kiểm tra dữ liệu kế toán</li>
+                        <li>Phân tích và đối chiếu số liệu</li>
+                        <li>Lập báo cáo theo chuẩn mực</li>
+                        <li>Kiểm tra chéo và hoàn thiện</li>
+                        <li>Thuyết trình và giải thích báo cáo</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="khai-bao-thue" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-file-invoice-dollar modal-icon"></i>
+                <h2 class="modal-title">Khai Báo Thuế</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-calculator"></i> Các Loại Thuế</h3>
+                    <ul>
+                        <li>Thuế giá trị gia tăng (VAT)</li>
+                        <li>Thuế thu nhập doanh nghiệp (CIT)</li>
+                        <li>Thuế thu nhập cá nhân (PIT)</li>
+                        <li>Thuế tài nguyên, thuế môn bài</li>
+                        <li>Các loại phí và lệ phí khác</li>
+                    </ul>
+                </div>
+                
+                <div class="service-details">
+                    <h3><i class="fas fa-clock"></i> Lịch Khai Báo</h3>
+                    <ul>
+                        <li>Tờ khai thuế hàng tháng: trước ngày 20</li>
+                        <li>Tờ khai thuế hàng quý: trước ngày 30</li>
+                        <li>Tờ khai quyết toán năm: trước ngày 31/3</li>
+                        <li>Nhắc nhở trước hạn nộp 5-7 ngày</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quan-ly-tai-chinh" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-piggy-bank modal-icon"></i>
+                <h2 class="modal-title">Quản Lý Tài Chính</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-chart-line"></i> Dịch Vụ Tư Vấn</h3>
+                    <ul>
+                        <li>Phân tích tình hình tài chính doanh nghiệp</li>
+                        <li>Lập kế hoạch tài chính dài hạn</li>
+                        <li>Quản lý dòng tiền hiệu quả</li>
+                        <li>Tư vấn đầu tư và tài trợ</li>
+                        <li>Đánh giá rủi ro tài chính</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="thanh-lap-doanh-nghiep" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-building modal-icon"></i>
+                <h2 class="modal-title">Thành Lập Doanh Nghiệp</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-file-contract"></i> Thủ Tục Thành Lập</h3>
+                    <ul>
+                        <li>Tư vấn chọn loại hình doanh nghiệp</li>
+                        <li>Đăng ký kinh doanh tại Sở KH&ĐT</li>
+                        <li>Khắc dấu công ty</li>
+                        <li>Mở tài khoản ngân hàng</li>
+                        <li>Đăng ký thuế tại Cục Thuế</li>
+                        <li>Thông báo sử dụng hóa đơn</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ke-toan-dien-tu" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <i class="fas fa-laptop modal-icon"></i>
+                <h2 class="modal-title">Kế Toán Điện Tử</h2>
+            </div>
+            <div class="modal-body">
+                <div class="service-details">
+                    <h3><i class="fas fa-desktop"></i> Giải Pháp Số Hóa</h3>
+                    <ul>
+                        <li>Triển khai phần mềm kế toán</li>
+                        <li>Hóa đơn điện tử VNPT, Viettel</li>
+                        <li>Sổ sách kế toán điện tử</li>
+                        <li>Báo cáo tài chính tự động</li>
+                        <li>Đào tạo sử dụng phần mềm</li>
+                        <li>Hỗ trợ kỹ thuật 24/7</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                        <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                    </a>
+                    <a href="tel:0937739771" class="contact-btn btn-phone">
+                        <i class="fas fa-phone"></i> Gọi ngay
+                    </a>
+                    <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gmail Email Service - Email Configuration từ index3.html
+        class GmailEmailService {
+            constructor() {
+                // ⚠️ CẬP NHẬT CÁC ID NÀY TỪ EMAILJS.COM
+                this.publicKey = 'ykYWgwoy3W3vMUM0o'; // Từ EmailJS Dashboard > Integration
+                this.serviceId = 'service_qx9b3pr'; // Từ EmailJS Dashboard > Services
+                this.templateId = 'template_dmkgqmk'; // Từ EmailJS Dashboard > Templates
+                
+                // Thông tin Gmail - ĐẢM BẢO GỬI ĐẾN ĐÚNG EMAIL
+                this.fromEmail = 'vongocluy12345@gmail.com';
+                this.toEmail = 'thutrang.orient@gmail.com'; // EMAIL NHẬN THÔNG BÁO
+                this.appPassword = 'lwgk lwec jkms wvds'; // App Password từ index3.html
+                
+                this.init();
+                console.log('✅ Email Service khởi tạo - Gửi đến:', this.toEmail);
+                console.log('🔧 EmailJS Config:', {
+                    publicKey: this.publicKey,
+                    serviceId: this.serviceId, 
+                    templateId: this.templateId
+                });
+            }
+
+            init() {
+                // Initialize EmailJS với public key
+                if (typeof emailjs !== 'undefined') {
+                    emailjs.init(this.publicKey);
+                    console.log('✅ EmailJS đã được khởi tạo');
+                } else {
+                    console.warn('⚠️ EmailJS chưa được load');
+                }
+            }
+
+            async sendEmail(formData) {
+                console.log('🚀 Bắt đầu gửi email thông báo khách hàng mới...');
+                console.log('📧 Email nhận:', this.toEmail);
+                console.log('👤 Thông tin khách hàng:', formData);
+
+                // CHUYỂN ĐỔI TÊN DỊCH VỤ CHUẨN (KHÔNG VIẾT TẮT)
+                const getServiceFullName = (serviceValue) => {
+                    const serviceMap = {
+                        'ketoan-tonghop': 'Kế Toán Tổng Hợp',
+                        'baocao-taichinh': 'Báo Cáo Tài Chính',
+                        'tuvan-thue': 'Tư Vấn Thuế',
+                        'quanly-taichinh': 'Quản Lý Tài Chính'
+                    };
+                    return serviceMap[serviceValue] || serviceValue;
+                };
+                
+                const serviceFullName = getServiceFullName(formData.service);
+                console.log('🎯 Dịch vụ đầy đủ:', serviceFullName);
+
+                // Chuẩn bị template parameters CHO THÔNG BÁO ĐẾN THUTRANG.ORIENT@GMAIL.COM
+                const templateParams = {
+                    // ĐỊA CHỈ EMAIL NHẬN - QUAN TRỌNG!
+                    to_name: 'Thu Trang',
+                    to_email: 'thutrang.orient@gmail.com',
+                    
+                    // THÔNG TIN NGƯỜI GỬI - HIỂN THỊ ĐẦY ĐỦ TÊN
+                    from_name: `${formData.name} - Khách hàng mới từ Website`,
+                    from_email: formData.email,
+                    reply_to: formData.email,
+                    
+                    // CHI TIẾT KHÁCH HÀNG CẦN TƯ VẤN
+                    customer_name: formData.name,
+                    customer_email: formData.email,
+                    customer_phone: formData.phone,
+                    customer_company: formData.company || 'Không có thông tin',
+                    service_requested: serviceFullName, // SỬ DỤNG TÊN DỊCH VỤ ĐẦY ĐỦ
+                    customer_message: formData.message,
+                    
+                    // THÔNG TIN THỜI GIAN
+                    notification_time: new Date().toLocaleString('vi-VN', {
+                        timeZone: 'Asia/Ho_Chi_Minh',
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }),
+                    
+                    // TIÊU ĐỀ EMAIL - HIỂN THỊ ĐẦY ĐỦ THÔNG TIN
+                    subject: `🔔 THÔNG BÁO KHÁCH HÀNG MỚI - ${serviceFullName}`,
+                    email_subject: `🔔 THÔNG BÁO KHÁCH HÀNG MỚI - ${serviceFullName}`,
+                    
+                    // NỘI DUNG EMAIL ĐẦY ĐỦ
+                    message: `
+🚨 THÔNG BÁO KHẨN CẤP - KHÁCH HÀNG MỚI CẦN TƯ VẤN 🚨
+
+📋 THÔNG TIN CHI TIẾT KHÁCH HÀNG:
+
+👤 Họ và tên: ${formData.name}
+📧 Email liên hệ: ${formData.email}
+📱 Số điện thoại: ${formData.phone}
+🏢 Công ty: ${formData.company || 'Không có thông tin'}
+🎯 Dịch vụ quan tâm: ${serviceFullName}
+
+💬 NHU CẦU CỤ THỂ:
+"${formData.message}"
+
+🕐 Thời gian gửi: ${new Date().toLocaleString('vi-VN')}
+
+🚀 HÀNH ĐỘNG CẦN LÀM NGAY:
+📞 Gọi điện: ${formData.phone}
+📧 Trả lời email: ${formData.email}
+💬 Chat Zalo: https://zalo.me/0937739771
+
+⚠️ VUI LÒNG LIÊN HỆ TRONG VÒNG 2 GIỜ ĐỂ KHÔNG BỎ LỠ KHÁCH HÀNG!
+
+---
+Tin nhắn tự động từ website Thu Trang Accounting
+                    `
+                };
+
+                try {
+                    console.log('📤 Đang gửi email qua EmailJS...');
+                    console.log('🎯 Force gửi đến:', 'thutrang.orient@gmail.com');
+                    
+                    // Method 1: EmailJS với force recipient
+                    if (typeof emailjs !== 'undefined') {
+                        // FORCE GỬI ĐẾN ĐÚNG EMAIL
+                        const emailParams = {
+                            ...templateParams,
+                            to_email: 'thutrang.orient@gmail.com', // FORCE TARGET EMAIL
+                            to_name: 'Thu Trang'
+                        };
+                        
+                        console.log('📋 Template Params:', emailParams);
+                        
+                        const response = await emailjs.send(
+                            this.serviceId,
+                            this.templateId,
+                            emailParams
+                        );
+                        
+                        console.log('✅ EmailJS gửi thành công:', response);
+                        return { success: true, response, method: 'EmailJS' };
+                    } else {
+                        throw new Error('EmailJS not loaded');
+                    }
+                } catch (error) {
+                    console.error('❌ EmailJS lỗi:', error);
+                    
+                    // Method 2: Fallback - SMTP.js với Gmail SMTP trực tiếp
+                    try {
+                        console.log('📤 Thử gửi qua SMTP.js...');
+                        
+                        if (typeof Email !== 'undefined') {
+                            const result = await Email.send({
+                                Host: "smtp.gmail.com",
+                                Username: this.fromEmail,
+                                Password: this.appPassword,
+                                To: this.toEmail, // ĐÚNG EMAIL NHẬN
+                                From: this.fromEmail,
+                                Subject: templateParams.email_subject,
+                                Body: templateParams.email_body
+                            });
+                            
+                            console.log('✅ SMTP.js gửi thành công:', result);
+                            return { success: true, response: result, method: 'SMTP.js' };
+                        } else {
+                            throw new Error('SMTP.js not loaded');
+                        }
+                    } catch (smtpError) {
+                        console.error('❌ SMTP lỗi:', smtpError);
+                        
+                        // Method 3: Mailto fallback - QUAN TRỌNG!
+                        console.log('📤 Fallback: Mở mailto...');
+                        return this.sendViaMailto(formData);
+                    }
+                }
+            }
+
+            formatNotificationEmail(formData) {
+                const currentTime = new Date().toLocaleString('vi-VN');
+                
+                return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #f8f9fa; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #28a745, #20c997); padding: 30px; text-align: center; color: white; }
+        .urgent { background: #dc3545; color: white; padding: 10px; text-align: center; font-weight: bold; font-size: 18px; }
+        .content { padding: 30px; }
+        .customer-info { background: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .info-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .info-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .label { font-weight: bold; color: #555; width: 30%; background: #f8f9fa; }
+        .value { color: #333; }
+        .highlight { background: #28a745; color: white; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .urgent-text { color: #dc3545; font-weight: bold; font-size: 16px; }
+        .actions { margin-top: 30px; padding: 25px; background: #e8f5e8; border-radius: 10px; border: 2px solid #28a745; }
+        .btn { display: inline-block; padding: 15px 25px; margin: 8px; border-radius: 25px; text-decoration: none; font-weight: bold; font-size: 16px; }
+        .btn-primary { background: #28a745; color: white; }
+        .btn-secondary { background: #007bff; color: white; }
+        .btn-info { background: #17a2b8; color: white; }
+        .footer { background: #f8f9fa; padding: 20px; text-align: center; font-size: 14px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="urgent">
+            🚨 THÔNG BÁO KHẨN CẤP - KHÁCH HÀNG MỚI CẦN TƯ VẤN 🚨
+        </div>
+        
+        <div class="header">
+            <h1>📞 KHÁCH HÀNG MỚI LIÊN HỆ</h1>
+            <p>Website Thu Trang Accounting</p>
+            <p style="font-size: 18px; font-weight: bold;">⏰ ${currentTime}</p>
+        </div>
+        
+        <div class="content">
+            <div class="customer-info">
+                <h3 style="margin-top: 0; color: #856404;">⚡ KHÁCH HÀNG CẦN LIÊN HỆ NGAY!</h3>
+                <p class="urgent-text">Vui lòng liên hệ lại trong vòng 2 giờ để không bỏ lỡ khách hàng tiềm năng!</p>
+            </div>
+            
+            <h2 style="color: #333; border-bottom: 3px solid #28a745; padding-bottom: 10px;">📋 THÔNG TIN CHI TIẾT KHÁCH HÀNG</h2>
+            
+            <table class="info-table">
+                <tr>
+                    <td class="label">👤 Họ và Tên:</td>
+                    <td class="value"><strong style="font-size: 18px; color: #28a745;">${formData.name}</strong></td>
+                </tr>
+                <tr>
+                    <td class="label">📧 Email Liên Hệ:</td>
+                    <td class="value">
+                        <a href="mailto:${formData.email}" style="color: #007bff; font-weight: bold; font-size: 16px;">${formData.email}</a>
+                        <br><small style="color: #666;">👆 Click để trả lời email</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">📱 Số Điện Thoại:</td>
+                    <td class="value">
+                        <a href="tel:${formData.phone}" style="color: #28a745; font-weight: bold; font-size: 18px;">${formData.phone}</a>
+                        <br><small style="color: #666;">👆 Click để gọi ngay</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">🏢 Công Ty:</td>
+                    <td class="value"><strong>${formData.company || 'Không có thông tin'}</strong></td>
+                </tr>
+                <tr>
+                    <td class="label">🎯 Dịch Vụ Quan Tâm:</td>
+                    <td class="value"><span class="highlight">${formData.service}</span></td>
+                </tr>
+                <tr>
+                    <td class="label">💬 Nhu Cầu Cụ Thể:</td>
+                    <td class="value" style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #007bff;">
+                        <em>"${formData.message}"</em>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">🕐 Thời Gian Gửi:</td>
+                    <td class="value"><strong style="color: #dc3545;">${currentTime}</strong></td>
+                </tr>
+            </table>
+            
+            <div class="actions">
+                <h3 style="margin-top: 0; color: #155724;">🚀 HÀNH ĐỘNG CẦN LÀM NGAY:</h3>
+                <div style="text-align: center;">
+                    <a href="tel:${formData.phone}" class="btn btn-primary">📞 GỌI NGAY ${formData.phone}</a>
+                    <a href="mailto:${formData.email}?subject=Re: Tư vấn ${formData.service}&body=Chào ${formData.name}, cảm ơn bạn đã liên hệ..." class="btn btn-secondary">✉️ TRẢ LỜI EMAIL</a>
+                    <a href="https://zalo.me/0937739771" class="btn btn-info" target="_blank">💬 CHAT ZALO</a>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; border: 1px solid #dee2e6;">
+                    <h4 style="margin-top: 0; color: #495057;">📝 GHI CHÚ QUAN TRỌNG:</h4>
+                    <ul style="color: #495057;">
+                        <li><strong>Ưu tiên gọi điện</strong> trong 2 giờ đầu</li>
+                        <li><strong>Chuẩn bị tư liệu</strong> về dịch vụ: ${formData.service}</li>
+                        <li><strong>Lưu thông tin</strong> khách hàng vào hệ thống CRM</li>
+                        <li><strong>Follow up</strong> sau 24h nếu chưa liên lạc được</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Hệ thống thông báo tự động - Website Thu Trang Accounting</strong></p>
+            <p>📧 Đây là email tự động từ form liên hệ trên website</p>
+            <p>🔄 Email này được gửi đến: <strong>thutrang.orient@gmail.com</strong></p>
+        </div>
+    </div>
+</body>
+</html>
+                `;
+            }
+
+            sendViaMailto(formData) {
+                const subject = `🔔 KHÁCH HÀNG MỚI CẦN TƯ VẤN - ${formData.service}`;
+                const body = `
+🚨 THÔNG BÁO KHẨN CẤP - KHÁCH HÀNG MỚI 🚨
+
+📋 THÔNG TIN KHÁCH HÀNG CẦN LIÊN HỆ NGAY:
+
+👤 Họ và tên: ${formData.name}
+📧 Email: ${formData.email}
+📱 Số điện thoại: ${formData.phone}
+🏢 Công ty: ${formData.company || 'Không có'}
+🎯 Dịch vụ quan tâm: ${formData.service}
+💬 Nhu cầu cụ thể: ${formData.message}
+🕐 Thời gian: ${new Date().toLocaleString('vi-VN')}
+
+🚀 HÀNH ĐỘNG CẦN LÀM:
+📞 GỌI NGAY: ${formData.phone}
+📧 EMAIL: ${formData.email}
+💬 ZALO: https://zalo.me/0937739771
+
+⚠️ VUI LÒNG LIÊN HỆ TRONG VÒNG 2 GIỜ!
+                `;
+                
+                // FORCE GỬI ĐẾN ĐÚNG EMAIL
+                const correctEmail = 'thutrang.orient@gmail.com';
+                const mailtoLink = `mailto:${correctEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.open(mailtoLink, '_blank');
+                
+                console.log('📧 Đã mở mailto đến:', correctEmail);
+                
+                return { 
+                    success: true, 
+                    method: 'mailto',
+                    message: 'Email client opened for notification to ' + correctEmail
+                };
+            }
+
+            // THÊM PHƯƠNG PHÁP DIRECT SEND
+            async sendDirectEmail(formData) {
+                console.log('🚀 Thử gửi email trực tiếp đến thutrang.orient@gmail.com');
+                
+                // Tạo form ẩn để submit trực tiếp
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'mailto:thutrang.orient@gmail.com';
+                form.style.display = 'none';
+                
+                const subjectField = document.createElement('input');
+                subjectField.name = 'subject';
+                subjectField.value = `🔔 KHÁCH HÀNG MỚI - ${formData.name} - ${formData.service}`;
+                
+                const bodyField = document.createElement('textarea');
+                bodyField.name = 'body';
+                bodyField.value = `
+THÔNG BÁO KHẨN CẤP - KHÁCH HÀNG MỚI
+
+Tên: ${formData.name}
+Email: ${formData.email}  
+Phone: ${formData.phone}
+Công ty: ${formData.company || 'N/A'}
+Dịch vụ: ${formData.service}
+Tin nhắn: ${formData.message}
+
+Thời gian: ${new Date().toLocaleString('vi-VN')}
+                `;
+                
+                form.appendChild(subjectField);
+                form.appendChild(bodyField);
+                document.body.appendChild(form);
+                
+                form.submit();
+                form.remove();
+                
+                return { success: true, method: 'direct-mailto' };
+            }
+        }
+
+        // Initialize Email Service
+        window.emailService = new GmailEmailService();
+
+        // Form Submission Handler - GỬI EMAIL THÔNG BÁO (FIX DUPLICATE)
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            let isSubmitting = false; // Flag để tránh gửi lặp lại
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Kiểm tra xem đang gửi hay không
+                    if (isSubmitting) {
+                        console.log('⚠️ Đang gửi email, vui lòng chờ...');
+                        return;
+                    }
+                    
+                    isSubmitting = true;
+                    console.log('📝 Form được submit...');
+                    
+                    // Lấy dữ liệu từ form
+                    const formData = {
+                        name: document.getElementById('name').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        phone: document.getElementById('phone').value.trim(),
+                        company: document.getElementById('company').value.trim(),
+                        service: document.getElementById('service').value,
+                        message: document.getElementById('message').value.trim()
+                    };
+                    
+                    // Validate dữ liệu
+                    if (!formData.name || !formData.email || !formData.message) {
+                        alert('⚠️ Vui lòng điền đầy đủ thông tin bắt buộc!');
+                        isSubmitting = false; // Reset flag
+                        return;
+                    }
+                    
+                    // Hiển thị loading
+                    const submitBtn = contactForm.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+                    submitBtn.disabled = true;
+                    
+                    try {
+                        console.log('🚀 Bắt đầu gửi email thông báo (1 lần duy nhất)...');
+                        
+                        // Gửi email thông báo đến thutrang.orient@gmail.com
+                        const result = await window.emailService.sendEmail(formData);
+                        
+                        if (result.success) {
+                            console.log('✅ Gửi email thành công:', result);
+                            
+                            // Hiển thị thông báo thành công
+                            showSuccessModal(formData);
+                            
+                            // Reset form
+                            contactForm.reset();
+                            
+                        } else {
+                            throw new Error('Email sending failed');
+                        }
+                        
+                    } catch (error) {
+                        console.error('❌ Lỗi gửi email:', error);
+                        alert('❌ Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại hoặc liên hệ trực tiếp qua Zalo: 0937 739 771');
+                    } finally {
+                        // Khôi phục button và reset flag
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        isSubmitting = false; // Reset flag
+                    }
+                });
+            }
+        });
+
+        // Hiển thị modal thành công
+        function showSuccessModal(formData) {
+            // Tạo modal thành công
+            const modal = document.createElement('div');
+            modal.className = 'success-modal';
+            modal.innerHTML = `
+                <div class="success-modal-content">
+                    <div class="success-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Gửi Thành Công!</h2>
+                    </div>
+                    <div class="success-body">
+                        <p><strong>Cảm ơn ${formData.name}!</strong></p>
+                        <p>Chúng tôi đã nhận được yêu cầu tư vấn của bạn.</p>
+                        <p>📧 Email thông báo đã được gửi đến Thu Trang</p>
+                        <p>⏰ Chúng tôi sẽ liên hệ với bạn trong vòng <strong>24 giờ</strong></p>
+                        
+                        <div class="contact-options">
+                            <h4>Hoặc liên hệ ngay:</h4>
+                            <a href="tel:0937739771" class="contact-btn btn-phone">
+                                <i class="fas fa-phone"></i> 0937 739 771
+                            </a>
+                            <a href="https://zalo.me/0937739771" class="contact-btn btn-zalo" target="_blank">
+                                <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                            </a>
+                            <a href="mailto:thutrang.orient@gmail.com" class="contact-btn btn-email">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </div>
+                    </div>
+                    <button class="close-modal" onclick="closeSuccessModal()">
+                        <i class="fas fa-times"></i> Đóng
+                    </button>
+                </div>
+            `;
+            
+            // Thêm CSS cho modal
+            const style = document.createElement('style');
+            style.textContent = `
+                .success-modal {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                    animation: fadeIn 0.3s ease;
+                }
+                .success-modal-content {
+                    background: white;
+                    border-radius: 15px;
+                    padding: 30px;
+                    max-width: 500px;
+                    width: 90%;
+                    text-align: center;
+                    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                    animation: slideUp 0.4s ease;
+                }
+                .success-header i {
+                    font-size: 60px;
+                    color: #28a745;
+                    margin-bottom: 20px;
+                }
+                .success-header h2 {
+                    color: #28a745;
+                    margin: 0 0 20px 0;
+                    font-size: 28px;
+                }
+                .success-body p {
+                    margin: 10px 0;
+                    color: #333;
+                    line-height: 1.6;
+                }
+                .contact-options {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: #f8f9fa;
+                    border-radius: 10px;
+                }
+                .contact-options h4 {
+                    margin: 0 0 15px 0;
+                    color: #555;
+                }
+                .contact-btn {
+                    display: inline-block;
+                    padding: 10px 20px;
+                    margin: 5px;
+                    border-radius: 25px;
+                    text-decoration: none;
+                    font-weight: bold;
+                    color: white;
+                    font-size: 14px;
+                }
+                .btn-phone { background: #28a745; }
+                .btn-zalo { background: #0084ff; }
+                .btn-email { background: #007bff; }
+                .close-modal {
+                    background: #6c757d;
+                    color: white;
+                    border: none;
+                    padding: 12px 25px;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    margin-top: 20px;
+                }
+                .close-modal:hover {
+                    background: #5a6268;
+                }
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes slideUp {
+                    from { transform: translateY(50px); opacity: 0; }
+                    to { transform: translateY(0); opacity: 1; }
+                }
+            `;
+            
+            document.head.appendChild(style);
+            document.body.appendChild(modal);
+            
+            // Tự động đóng sau 10 giây
+            setTimeout(() => {
+                closeSuccessModal();
+            }, 10000);
+        }
+
+        // Đóng modal thành công
+        function closeSuccessModal() {
+            const modal = document.querySelector('.success-modal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    modal.remove();
+                }, 300);
+            }
+        }
+
+        // Loading screen
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                // Start effects after loading
+                initializeEffects();
+            }, 1000);
+        });
+
+        // Initialize all effects
+        function initializeEffects() {
+            initMoneyRain();
+            initParticles();
+            initMouseEffects();
+            initCarousel();
+            initMagneticEffect();
+        }
+
+        // Money Rain Effect từ index3
+        function initMoneyRain() {
+            const moneyRain = document.getElementById('moneyRain');
+            const symbols = ['₫', '$', '€', '¥', '₫', '$'];
+            
+            function createMoney() {
+                const money = document.createElement('div');
+                money.className = 'money';
+                money.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                money.style.left = Math.random() * 100 + '%';
+                money.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                money.style.fontSize = (Math.random() * 10 + 20) + 'px';
+                money.style.color = `hsl(${Math.random() * 60 + 120}, 70%, 50%)`;
+                
+                moneyRain.appendChild(money);
+                
+                setTimeout(() => {
+                    money.remove();
+                }, 5000);
+            }
+            
+            setInterval(createMoney, 300);
+        }
+
+        // Particles System
+        function initParticles() {
+            const particles = document.getElementById('particles');
+            
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                particles.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 25000);
+            }
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createParticle, i * 500);
+            }
+            
+            setInterval(createParticle, 1000);
+        }
+
+        // Advanced Mouse Effects - Fix delay và mất con trỏ
+        function initMouseEffects() {
+            const mouseTrail = document.getElementById('mouseTrail');
+            const cursorDot = document.getElementById('cursorDot');
+            let mouseX = 0, mouseY = 0;
+            let trailX = 0, trailY = 0;
+            
+            // Đảm bảo cursor elements luôn có sẵn
+            if (!mouseTrail || !cursorDot) {
+                console.warn('Cursor elements not found');
+                return;
+            }
+
+            // Mouse trail - Tăng tốc độ
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Cập nhật cursor dot ngay lập tức
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+                cursorDot.style.opacity = '1';
+            });
+
+            // Smooth trail following - Nhanh hơn
+            function animateTrail() {
+                const speed = 0.3; // Tăng từ 0.15 lên 0.3
+                trailX += (mouseX - trailX) * speed;
+                trailY += (mouseY - trailY) * speed;
+                
+                mouseTrail.style.left = trailX + 'px';
+                mouseTrail.style.top = trailY + 'px';
+                mouseTrail.style.opacity = '0.9';
+                
+                requestAnimationFrame(animateTrail);
+            }
+            animateTrail();
+
+            // Hover effects cho interactive elements - Tối ưu
+            const interactiveElements = document.querySelectorAll('a, button, .card, .nav-dot, .magnetic, input, textarea, select, .service-card, [onclick]');
+            
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    document.body.classList.add('cursor-hover');
+                    
+                    // Hiệu ứng text cursor cho inputs
+                    if (element.matches('input, textarea, select')) {
+                        document.body.classList.add('cursor-text');
+                    }
+                    
+                    // Đảm bảo cursor vẫn hiển thị
+                    mouseTrail.style.opacity = '0.9';
+                    cursorDot.style.opacity = '1';
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('cursor-hover', 'cursor-text');
+                });
+            });
+
+            // Click effects - Nhanh hơn
+            document.addEventListener('mousedown', () => {
+                document.body.classList.add('cursor-click');
+                
+                // Đảm bảo cursor không mất khi click
+                setTimeout(() => {
+                    mouseTrail.style.opacity = '0.9';
+                    cursorDot.style.opacity = '1';
+                }, 50);
+            });
+
+            document.addEventListener('mouseup', () => {
+                document.body.classList.remove('cursor-click');
+            });
+
+            // Focus events cho form elements
+            document.addEventListener('focusin', (e) => {
+                if (e.target.matches('input, textarea, select')) {
+                    document.body.classList.add('cursor-text');
+                    mouseTrail.style.opacity = '0.9';
+                    cursorDot.style.opacity = '0.5';
+                }
+            });
+
+            document.addEventListener('focusout', (e) => {
+                if (e.target.matches('input, textarea, select')) {
+                    document.body.classList.remove('cursor-text');
+                    cursorDot.style.opacity = '1';
+                }
+            });
+
+            // Đảm bảo cursor luôn hiển thị khi di chuyển
+            document.addEventListener('mouseenter', () => {
+                mouseTrail.style.opacity = '0.9';
+                cursorDot.style.opacity = '1';
+            });
+
+            // Click ripple effect - Tối ưu
+            document.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                ripple.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    width: 30px;
+                    height: 30px;
+                    background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, transparent 70%);
+                    box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9996;
+                    animation: rippleExpand 0.6s ease-out forwards;
+                    transform: translate(-50%, -50%);
+                `;
+                
+                document.body.appendChild(ripple);
+                
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.remove();
+                    }
+                }, 600);
+            });
+
+            // Magnetic cursor effect
+            const specialElements = document.querySelectorAll('.btn-primary, .nav-cta, .zalo-float');
+            
+            specialElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    mouseTrail.style.background = 'radial-gradient(circle, rgba(255, 215, 0, 0.9) 0%, rgba(255, 215, 0, 0.5) 40%, transparent 70%)';
+                    mouseTrail.style.borderColor = 'rgba(255, 215, 0, 1)';
+                    mouseTrail.style.boxShadow = `
+                        0 0 30px rgba(255, 215, 0, 1),
+                        0 0 60px rgba(255, 215, 0, 0.8),
+                        0 0 90px rgba(255, 215, 0, 0.4)
+                    `;
+                    cursorDot.style.background = 'linear-gradient(135deg, #ffd700, #ffed4e, #fff)';
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    // Reset về màu mặc định
+                    mouseTrail.style.background = '';
+                    mouseTrail.style.borderColor = '';
+                    mouseTrail.style.boxShadow = '';
+                    cursorDot.style.background = '';
+                });
+            });
+        }
+
+        // Magnetic Effect cho các elements
+        function initMagneticEffect() {
+            const magneticElements = document.querySelectorAll('.magnetic');
+            
+            magneticElements.forEach(element => {
+                element.addEventListener('mouseenter', (e) => {
+                    element.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                });
+                
+                element.addEventListener('mousemove', (e) => {
+                    const rect = element.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    const strength = 0.3;
+                    const moveX = x * strength;
+                    const moveY = y * strength;
+                    
+                    element.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    element.style.transform = 'translate(0px, 0px)';
+                });
+            });
+        }
+
+        // Hero Carousel System từ index3
+        function initCarousel() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            const prevBtn = document.querySelector('.carousel-arrow.prev');
+            const nextBtn = document.querySelector('.carousel-arrow.next');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    const content = slide.querySelector('.hero-content');
+                    if (content) content.classList.remove('active');
+                });
+                
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                const activeContent = slides[index].querySelector('.hero-content');
+                if (activeContent) {
+                    setTimeout(() => activeContent.classList.add('active'), 100);
+                }
+                dots[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                showSlide(currentSlide);
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                showSlide(currentSlide);
+            }
+
+            // Auto-slide
+            let autoSlide = setInterval(nextSlide, 5000);
+
+            // Navigation controls
+            nextBtn.addEventListener('click', () => {
+                clearInterval(autoSlide);
+                nextSlide();
+                autoSlide = setInterval(nextSlide, 5000);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                clearInterval(autoSlide);
+                prevSlide();
+                autoSlide = setInterval(nextSlide, 5000);
+            });
+
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(autoSlide);
+                    currentSlide = index;
+                    showSlide(currentSlide);
+                    autoSlide = setInterval(nextSlide, 5000);
+                });
+            });
+
+            // Pause on hover
+            const carousel = document.querySelector('.hero-carousel');
+            carousel.addEventListener('mouseenter', () => clearInterval(autoSlide));
+            carousel.addEventListener('mouseleave', () => {
+                autoSlide = setInterval(nextSlide, 5000);
+            });
+        }
+
+        // Enhanced Navbar scroll effect - Dynamic iPhone-style SMOOTH
+        let lastScrollY = 0;
+        let navbarTicking = false;
+        let scrollDirection = 'up';
+
+        function updateNavbar() {
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollY = window.scrollY;
+            
+            // Determine scroll direction
+            if (scrollY > lastScrollY) {
+                scrollDirection = 'down';
+            } else {
+                scrollDirection = 'up';
+            }
+
+            // iPhone-style dynamic navbar behavior - Nhỏ gọn đẹp
+            if (scrollY > 30) { // Threshold thấp để responsive nhanh
+                navbar.classList.add('scrolled');
+                
+                // Chế độ thu nhỏ khi scroll xuống, bình thường khi scroll lên
+                if (scrollDirection === 'down' && scrollY > lastScrollY + 3) {
+                    navbar.classList.add('hidden'); // Thu nhỏ thay vì ẩn hoàn toàn
+                } else if (scrollDirection === 'up') {
+                    navbar.classList.remove('hidden');
+                }
+            } else {
+                navbar.classList.remove('scrolled');
+                navbar.classList.remove('hidden');
+            }
+
+            lastScrollY = scrollY;
+
+            // Update scroll progress with smooth animation
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            if (scrollProgress) {
+                scrollProgress.style.width = scrolled + '%';
+                scrollProgress.style.transition = 'width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            }
+            
+            navbarTicking = false;
+        }
+
+        function requestNavbarTick() {
+            if (!navbarTicking) {
+                requestAnimationFrame(updateNavbar);
+                navbarTicking = true;
+            }
+        }
+
+        // Remove duplicate scroll listeners and add single one
+        window.addEventListener('scroll', requestNavbarTick, { passive: true });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation siêu mượt
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            const statsObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            statsObserver.observe(statsSection);
+        }
+
+        // Helper function để hiển thị notifications
+        HTMLFormElement.prototype.showNotification = function(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.form-notification');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `form-notification notification-${type}`;
+            notification.innerHTML = message;
+            notification.style.cssText = `
+                margin-top: 20px;
+                padding: 15px 20px;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                animation: slideIn 0.3s ease-out;
+                border-left: 4px solid;
+                ${type === 'success' 
+                    ? 'background: #d4edda; color: #155724; border-color: #28a745;' 
+                    : 'background: #f8d7da; color: #721c24; border-color: #dc3545;'
+                }
+            `;
+            
+            // Add notification after form
+            this.appendChild(notification);
+            
+            // Auto remove after 8 seconds for success, longer for error
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOut 0.3s ease-in';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, type === 'success' ? 8000 : 15000);
+        };
+
+        // Helper function để hiển thị success modal
+        HTMLFormElement.prototype.showSuccessModal = function(contactData, method) {
+            // Remove existing modals
+            const existingModals = document.querySelectorAll('.success-modal');
+            existingModals.forEach(modal => modal.remove());
+            
+            // Create success modal
+            const modal = document.createElement('div');
+            modal.className = 'success-modal';
+            modal.style.cssText = `
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 99999 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background: rgba(0, 0, 0, 0.7) !important;
+                backdrop-filter: blur(8px) !important;
+                animation: modalFadeIn 0.4s ease-out !important;
+            `;
+            
+            modal.innerHTML = `
+                <div class="success-modal-content">
+                    <div class="success-header">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>🎉 Tin Nhắn Đã Được Gửi!</h3>
+                        <p>Cảm ơn <strong>${contactData.name}</strong> đã liên hệ với chúng tôi</p>
+                    </div>
+                    
+                    <div class="success-body">
+                        <div class="info-row">
+                            <i class="fas fa-user"></i>
+                            <span>Họ tên: <strong>${contactData.name}</strong></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: <strong>${contactData.email}</strong></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-phone"></i>
+                            <span>Điện thoại: <strong>${contactData.phone}</strong></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Dịch vụ: <strong>${contactData.service}</strong></span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-check-double"></i>
+                            <span>Trạng thái: <strong style="color: #28a745;">Đã gửi thành công</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="success-footer">
+                        <p><i class="fas fa-clock"></i> Chúng tôi sẽ liên hệ lại trong vòng <strong>2 giờ</strong> (giờ hành chính)</p>
+                        <div class="contact-options">
+                            <a href="tel:0937739771" class="contact-btn phone">
+                                <i class="fas fa-phone"></i> Gọi Ngay
+                            </a>
+                            <a href="https://zalo.me/0937739771" target="_blank" class="contact-btn zalo">
+                                <i class="fab fa-facebook-messenger"></i> Chat Zalo
+                            </a>
+                        </div>
+                        <button class="close-modal" onclick="this.closest('.success-modal').remove()">
+                            <i class="fas fa-times"></i> Đóng
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Đảm bảo modal luôn hiển thị trên cùng
+            setTimeout(() => {
+                modal.style.display = 'flex';
+                modal.style.opacity = '1';
+            }, 50);
+            
+            // Click outside to close
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            // ESC key to close
+            const escHandler = function(e) {
+                if (e.key === 'Escape') {
+                    modal.remove();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            };
+            document.addEventListener('keydown', escHandler);
+            
+            // Auto close after 15 seconds (longer time)
+            setTimeout(() => {
+                if (modal.parentNode) {
+                    modal.style.animation = 'modalFadeOut 0.3s ease-in';
+                    setTimeout(() => modal.remove(), 300);
+                }
+            }, 15000);
+        };
+
+        // Add CSS for notification animations
+        const notificationStyles = document.createElement('style');
+        notificationStyles.textContent = `
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes slideOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-10px); }
+            }
+            
+            @keyframes modalFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes modalFadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            
+            .form-notification a {
+                text-decoration: none;
+                margin: 0 5px;
+            }
+            
+            .form-notification a:hover {
+                text-decoration: underline;
+            }
+            
+            /* Success Modal Styles */
+            .success-modal {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 99999 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background: rgba(0, 0, 0, 0.7) !important;
+                backdrop-filter: blur(8px) !important;
+                animation: modalFadeIn 0.4s ease-out !important;
+            }
+            
+            .success-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: transparent;
+            }
+            
+            .success-modal-content {
+                position: relative !important;
+                background: white !important;
+                border-radius: 20px !important;
+                max-width: 500px !important;
+                width: 90% !important;
+                max-height: 90vh !important;
+                overflow-y: auto !important;
+                box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4) !important;
+                animation: modalSlideIn 0.4s ease-out !important;
+                z-index: 100000 !important;
+            }
+            
+            @keyframes modalSlideIn {
+                from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+                to { transform: scale(1) translateY(0); opacity: 1; }
+            }
+            
+            .success-header {
+                text-align: center;
+                padding: 30px 20px 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white !important;
+                border-radius: 20px 20px 0 0;
+            }
+            
+            .success-icon {
+                font-size: 3.5rem !important;
+                margin-bottom: 15px;
+                color: white !important;
+                animation: bounceIn 0.6s ease-out 0.3s both;
+            }
+            
+            @keyframes bounceIn {
+                from { transform: scale(0); opacity: 0; }
+                50% { transform: scale(1.2); }
+                to { transform: scale(1); opacity: 1; }
+            }
+            
+            .success-header h3 {
+                margin: 0 0 10px !important;
+                font-size: 1.6rem !important;
+                font-weight: 700 !important;
+                color: white !important;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            
+            .success-header p {
+                margin: 0 !important;
+                opacity: 0.95 !important;
+                font-size: 1.1rem !important;
+                color: white !important;
+            }
+            
+            .success-body {
+                padding: 25px !important;
+                background: white !important;
+            }
+            
+            .info-row {
+                display: flex !important;
+                align-items: center !important;
+                margin-bottom: 15px !important;
+                padding: 12px !important;
+                background: #f8f9fa !important;
+                border-radius: 12px !important;
+                border-left: 4px solid #28a745 !important;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+            }
+            
+            .info-row i {
+                margin-right: 15px !important;
+                color: #28a745 !important;
+                width: 20px !important;
+                text-align: center !important;
+                font-size: 1.1rem !important;
+            }
+            
+            .info-row span {
+                flex: 1 !important;
+                font-size: 1rem !important;
+                color: #333 !important;
+            }
+            
+            .success-footer {
+                padding: 25px !important;
+                border-top: 1px solid #eee !important;
+                text-align: center !important;
+                background: white !important;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .success-footer p {
+                margin: 0 0 20px !important;
+                padding: 15px !important;
+                background: #e8f5e8 !important;
+                color: #155724 !important;
+                border-radius: 10px !important;
+                font-size: 1rem !important;
+                font-weight: 500 !important;
+                border: 1px solid #c3e6cb !important;
+            }
+            
+            .contact-options {
+                display: flex !important;
+                gap: 12px !important;
+                justify-content: center !important;
+                margin-bottom: 20px !important;
+                flex-wrap: wrap !important;
+            }
+            
+            .contact-btn {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                padding: 14px 24px !important;
+                border-radius: 25px !important;
+                text-decoration: none !important;
+                font-weight: 600 !important;
+                font-size: 1rem !important;
+                transition: all 0.3s ease !important;
+                min-width: 140px !important;
+                justify-content: center !important;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+            }
+            
+            .contact-btn.phone {
+                background: #28a745 !important;
+                color: white !important;
+                border: 2px solid #28a745 !important;
+            }
+            
+            .contact-btn.phone:hover {
+                background: #218838 !important;
+                border-color: #1e7e34 !important;
+                transform: translateY(-2px) !important;
+                box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4) !important;
+            }
+            
+            .contact-btn.zalo {
+                background: #0088ff !important;
+                color: white !important;
+                border: 2px solid #0088ff !important;
+            }
+            
+            .contact-btn.zalo:hover {
+                background: #0066cc !important;
+                border-color: #0056b3 !important;
+                transform: translateY(-2px) !important;
+                box-shadow: 0 6px 20px rgba(0, 136, 255, 0.4) !important;
+            }
+            
+            .close-modal {
+                background: #6c757d !important;
+                color: white !important;
+                border: none !important;
+                padding: 12px 24px !important;
+                border-radius: 20px !important;
+                cursor: pointer !important;
+                font-size: 1rem !important;
+                font-weight: 500 !important;
+                transition: all 0.3s ease !important;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+            }
+            
+            .close-modal:hover {
+                background: #5a6268 !important;
+                transform: translateY(-1px) !important;
+                box-shadow: 0 6px 16px rgba(0,0,0,0.2) !important;
+            }
+            
+            /* Responsive */
+            @media (max-width: 768px) {
+                .success-modal-content {
+                    width: 95%;
+                    margin: 10px;
+                }
+                
+                .contact-options {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+                
+                .contact-btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        `;
+        document.head.appendChild(notificationStyles);
+
+        // Parallax effect cho hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-carousel');
+            const floatingCards = document.querySelectorAll('.floating-card');
+            
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+            
+            floatingCards.forEach((card, index) => {
+                const speed = 0.3 + (index * 0.1);
+                card.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Dynamic background color based on scroll
+        window.addEventListener('scroll', function() {
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            const hue = Math.floor(220 + (scrollPercent * 40)); // From blue to purple
+            document.documentElement.style.setProperty('--accent', `hsl(${hue}, 70%, 60%)`);
+        });
+
+        // Interactive background effects
+        window.addEventListener('mousemove', function(e) {
+            const shapes = document.querySelectorAll('.shape');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = mouseX * speed * 50;
+                const y = mouseY * speed * 50;
+                
+                shape.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Section reveal animations
+        const revealElements = document.querySelectorAll('.card, .stat-item');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(50px)';
+            element.style.transition = 'all 0.6s ease';
+            revealObserver.observe(element);
+        });
+
+        // Typing effect cho hero title
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Logo animation từ index3
+        const logo = document.querySelector('.logo');
+        if (logo) {
+            // Add logo styles
+            logo.style.cssText = `
+                font-size: 1.8rem;
+                font-weight: 800;
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+            `;
+            
+            const logoIcon = document.createElement('div');
+            logoIcon.className = 'logo-icon';
+            logoIcon.style.cssText = `
+                width: 50px;
+                height: 50px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #ffd700, #ffed4e, #fff);
+                border-radius: 50%;
+                box-shadow: 
+                    0 8px 25px rgba(255, 215, 0, 0.4),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+                animation: float 3s ease-in-out infinite;
+                overflow: hidden;
+            `;
+            logoIcon.innerHTML = '<span style="font-size: 28px; font-weight: bold; background: linear-gradient(45deg, #00b894, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">₫</span>';
+            
+            const logoText = document.createElement('div');
+            logoText.className = 'logo-text';
+            logoText.innerHTML = `
+                <div class="logo-main" style="background: linear-gradient(45deg, #fff, #ffd700, #fff); background-size: 200% 200%; animation: gradientShift 4s ease infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 1.8rem; font-weight: 900; letter-spacing: -0.5px;">Thu Trang</div>
+                <div class="logo-sub" style="font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 2px; margin-top: -2px;">Accounting</div>
+            `;
+            
+            logo.innerHTML = '';
+            logo.appendChild(logoIcon);
+            logo.appendChild(logoText);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                console.log('Mobile menu clicked - Tính năng sẽ được thêm sau');
+            });
+        }
+
+        // Service Modal Functions từ index3
+        function openServiceModal(serviceId) {
+            const modal = document.getElementById(serviceId);
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+                document.body.classList.add('modal-open'); // Add class để cursor hiển thị
+                
+                // Animation
+                const modalContent = modal.querySelector('.modal-content');
+                modalContent.style.transform = 'scale(0.7)';
+                modalContent.style.opacity = '0';
+                
+                // Đảm bảo cursor hiển thị trong modal
+                const mouseTrail = document.getElementById('mouseTrail');
+                const cursorDot = document.getElementById('cursorDot');
+                if (mouseTrail) {
+                    mouseTrail.style.zIndex = '100001';
+                    mouseTrail.style.opacity = '0.9';
+                }
+                if (cursorDot) {
+                    cursorDot.style.zIndex = '100000';
+                    cursorDot.style.opacity = '1';
+                }
+                
+                setTimeout(() => {
+                    modalContent.style.transform = 'scale(1)';
+                    modalContent.style.opacity = '1';
+                    modalContent.style.transition = 'all 0.3s ease';
+                }, 50);
+            }
+        }
+
+        function closeModal(modal) {
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.style.transform = 'scale(0.7)';
+            modalContent.style.opacity = '0';
+            
+            // Khôi phục cursor về z-index bình thường
+            const mouseTrail = document.getElementById('mouseTrail');
+            const cursorDot = document.getElementById('cursorDot');
+            if (mouseTrail) {
+                mouseTrail.style.zIndex = '99999';
+            }
+            if (cursorDot) {
+                cursorDot.style.zIndex = '100000';
+            }
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+                document.body.classList.remove('modal-open'); // Remove class
+            }, 300);
+        }
+
+        // Close modal events
+        document.addEventListener('DOMContentLoaded', function() {
+            // Close buttons
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    closeModal(modal);
+                });
+            });
+
+            // Click outside modal
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+
+            // ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const openModal = document.querySelector('.modal[style*="block"]');
+                    if (openModal) {
+                        closeModal(openModal);
+                    }
+                }
+            });
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes gradientShift {
+                0%, 100% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+            }
+            
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                25% { transform: translateY(-3px) rotate(1deg); }
+                50% { transform: translateY(-6px) rotate(0deg); }
+                75% { transform: translateY(-3px) rotate(-1deg); }
+            }
+
+            @keyframes cursorParticle {
+                0% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0) translateY(-20px);
+                }
+            }
+
+            /* Hiệu ứng glow cho cursor khi di chuyển nhanh */
+            @keyframes cursorGlow {
+                0% { 
+                    box-shadow: 
+                        0 0 15px rgba(59, 130, 246, 1),
+                        0 0 30px rgba(59, 130, 246, 0.6),
+                        0 0 45px rgba(59, 130, 246, 0.3);
+                }
+                50% { 
+                    box-shadow: 
+                        0 0 25px rgba(59, 130, 246, 1),
+                        0 0 50px rgba(59, 130, 246, 0.8),
+                        0 0 75px rgba(59, 130, 246, 0.5);
+                }
+                100% { 
+                    box-shadow: 
+                        0 0 15px rgba(59, 130, 246, 1),
+                        0 0 30px rgba(59, 130, 246, 0.6),
+                        0 0 45px rgba(59, 130, 246, 0.3);
+                }
+            }
+
+            /* Hiệu ứng pulse cho mouse trail */
+            @keyframes trailPulse {
+                0%, 100% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 0.9;
+                }
+                50% {
+                    transform: translate(-50%, -50%) scale(1.1);
+                    opacity: 1;
+                }
+            }
+
+            .mouse-trail {
+                animation: trailPulse 2s ease-in-out infinite;
+            }
+
+            .cursor-dot {
+                animation: cursorGlow 3s ease-in-out infinite;
+            }
+
+            /* Special cursor cho special zones */
+            .cursor-special .mouse-trail {
+                background: radial-gradient(circle, 
+                    rgba(255, 215, 0, 1) 0%, 
+                    rgba(255, 215, 0, 0.8) 20%,
+                    rgba(59, 130, 246, 0.6) 60%, 
+                    transparent 80%);
+                border: 3px solid rgba(255, 215, 0, 0.8);
+                box-shadow: 
+                    0 0 40px rgba(255, 215, 0, 1),
+                    0 0 80px rgba(255, 215, 0, 0.6),
+                    0 0 120px rgba(59, 130, 246, 0.4);
+                animation: trailPulse 1s ease-in-out infinite;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Service Modal Functions
+        function openServiceModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                
+                // Animation
+                setTimeout(() => {
+                    modal.querySelector('.modal-content').style.transform = 'scale(1)';
+                    modal.querySelector('.modal-content').style.opacity = '1';
+                }, 10);
+            }
+        }
+
+        // Initialize all effects when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                initializeEffects();
+                
+                // Hide loading screen
+                const loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
